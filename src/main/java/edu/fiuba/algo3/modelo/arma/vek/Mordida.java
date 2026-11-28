@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.arma.vek;
 
-import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
+import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -9,10 +9,15 @@ public class Mordida implements AtaqueVek {
 
     @Override
     public void atacar(Tablero tablero, Posicion origen, Posicion objetivo) {
-        if (!origen.esAdyacenteA(objetivo)) throw new AtaqueInvalidoException("Ataque invalido");
-        if (objetivo.getFila() > 8 || objetivo.getColumna() > 8)  {
-            throw new AccionInvalidaException("Casilla fuera del tablero");
+        if (!this.puedeAtacarA(origen, objetivo, tablero)) {
+            throw new AtaqueInvalidoException("Ataque invalido");
         }
         tablero.daniarEn(objetivo, 2);
+    }
+
+    @Override
+    public boolean puedeAtacarA(Posicion origen, Posicion objetivo, Tablero tablero) {
+        return tablero.buscarCasilla(objetivo) != CasillaInexistente.INSTANCIA
+                && origen.esAdyacenteA(objetivo);
     }
 }

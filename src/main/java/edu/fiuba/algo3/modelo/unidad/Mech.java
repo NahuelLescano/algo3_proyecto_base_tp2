@@ -2,9 +2,9 @@ package edu.fiuba.algo3.modelo.unidad;
 
 import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 import edu.fiuba.algo3.modelo.unidad.estado.Sumergido;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 import edu.fiuba.algo3.modelo.unidad.turno.Disponible;
@@ -12,17 +12,21 @@ import edu.fiuba.algo3.modelo.unidad.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
 
 public class Mech extends Unidad {
-    private Arma arma;
+    private static final int MOVIMIENTO = 3;
+
+    private final Arma arma;
     private EstadoTurnoMech estadoTurno;
 
     public Mech(int vida, Arma arma, Desplazamiento desplazamiento) {
-        super(vida);
+        super(vida, MOVIMIENTO, desplazamiento);
         this.arma = arma;
         this.estadoTurno = new Disponible();
-        asignarDesplazamiento(desplazamiento);
     }
 
     public void mover(Posicion destino, Tablero tablero, ControladorDeshacer controlador) {
+        if (!puedeMoverseA(destino, tablero)) {
+            throw new MovimientoInvalidoException("El destino está fuera del alcance del Mech.");
+        }
         Casilla casillaDestino = tablero.buscarCasilla(destino);
         this.estadoTurno.mover(this, casillaDestino, tablero, controlador);
     }
@@ -67,7 +71,7 @@ public class Mech extends Unidad {
     }
 
     @Override
-    public void hundirse(){
+    public void hundirse() {
         agregarEstado(new Sumergido());
     }
 }

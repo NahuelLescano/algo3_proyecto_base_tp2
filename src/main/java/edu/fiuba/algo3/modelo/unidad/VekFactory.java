@@ -9,12 +9,12 @@ import edu.fiuba.algo3.modelo.unidad.efecto.*;
 public class VekFactory {
 
     public Vek crearSaltador() {
-        return new Vek(2, 3, new Terrestre(), new Mordida());
+        return new Vek(2, 3, new Terrestre(true), new Mordida());
     }
 
     public Vek crearLuciernaga() {
         EscupirAcido acido = new EscupirAcido(new Disparo(1, new EfectoAcido()));
-        return new Vek(3, 2, new Terrestre(), acido);
+        return new Vek(3, 2, new Terrestre(true), acido);
     }
 
     public Vek crearAvispon() {

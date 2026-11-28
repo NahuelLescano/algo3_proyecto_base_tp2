@@ -25,9 +25,19 @@ public class Suelo implements Terreno {
     public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
         return actual.desplazar(direccion);
     }
-    
+
     @Override
     public char obtenerSimbolo() {
         return '-';
+    }
+
+    @Override
+    public boolean bloqueaMovimiento() {
+        return false;
+    }
+
+    @Override
+    public boolean esHostilParaTerrestre() {
+        return false;
     }
 }

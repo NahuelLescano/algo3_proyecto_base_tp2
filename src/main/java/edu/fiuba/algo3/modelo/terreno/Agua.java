@@ -7,7 +7,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.EfectoAgua;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.arma.Disparo;
+
 public class Agua implements Terreno {
     public void recibir(Unidad unidad, Destino casilla) {
         casilla.alojar(unidad);
@@ -21,13 +21,24 @@ public class Agua implements Terreno {
     public Terreno recibirImpacto(int danio) {
         return this;
     }
+
     @Override
-        public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
-            return actual.desplazar(direccion);
-        }
-        
+    public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
+        return actual.desplazar(direccion);
+    }
+
     @Override
     public char obtenerSimbolo() {
         return 'A';
+    }
+
+    @Override
+    public boolean bloqueaMovimiento() {
+        return false;
+    }
+
+    @Override
+    public boolean esHostilParaTerrestre() {
+        return true;
     }
 }

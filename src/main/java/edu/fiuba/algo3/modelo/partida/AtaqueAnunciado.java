@@ -15,7 +15,7 @@ public class AtaqueAnunciado {
     }
 
     public void ejecutar(Tablero tablero) {
-        if (vek.getVidaActual() <= 0) {
+        if (!vek.estaVivo()) {
             return;
         }
 

@@ -1,10 +1,12 @@
 package edu.fiuba.algo3.modelo.casilla;
 
+import java.util.Optional;
+
+import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
 public class CasillaVacia implements EstadoCasilla {
@@ -26,12 +28,17 @@ public class CasillaVacia implements EstadoCasilla {
     }
 
     @Override
-    public Posicion avanzarDisparoEnLinea(CasillaDelTablero casilla, Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
+    public Posicion avanzarDisparoEnLinea(CasillaDelTablero casilla, Posicion actual, Direccion direccion,
+            Tablero tablero, Disparo disparo) {
         return casilla.getTerreno().avanzarDisparoEnLinea(actual, direccion, tablero, disparo);
     }
 
-
     public void recibirEmergencia(Vek vek, CasillaDelTablero casilla) {
         casilla.ocupar(vek);
+    }
+
+    @Override
+    public Optional<Unidad> obtenerUnidad() {
+        return Optional.empty();
     }
 }

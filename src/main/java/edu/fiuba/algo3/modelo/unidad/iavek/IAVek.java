@@ -1,33 +1,39 @@
 package edu.fiuba.algo3.modelo.unidad.iavek;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Vek;
-
-import java.util.List;
 
 public class IAVek {
 
     private List<ReglaDeComportamiento> reglas;
 
     public IAVek() {
-        reglas = List.of(
+        this.reglas = List.of(
                 new ReglaAtacarEdificio(),
                 new ReglaAtacarMech(),
-                new ReglaAcercarseEdificio()
-        );
+                new ReglaAcercarseEdificio());
     }
 
-    public Posicion decidirMovimiento(Vek vek, Tablero tablero) {
-
+    public DecisionVek decidir(Vek vek, Tablero tablero) {
         for (ReglaDeComportamiento regla : reglas) {
-            Posicion posicion = regla.ejecutar(vek, tablero);
-
-            if (posicion != null) {
-                return posicion;
+            DecisionVek decision = regla.ejecutar(vek, tablero);
+            if (decision != null) {
+                return decision;
             }
         }
+        return DecisionVek.sinAtaque(vek.posicion());
+    }
 
-        return vek.posicion();
+    static public List<Posicion> candidatas(Vek vek, Tablero tablero) {
+        List<Posicion> candidatas = new ArrayList<>(vek.casillasAlcanzables(tablero));
+        candidatas.add(vek.posicion());
+        candidatas.sort(Comparator.comparingInt(Posicion::getFila)
+                .thenComparingInt(Posicion::getColumna));
+        return candidatas;
     }
 }

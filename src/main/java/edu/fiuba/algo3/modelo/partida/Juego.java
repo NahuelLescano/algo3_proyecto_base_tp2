@@ -42,8 +42,6 @@ public class Juego {
         this.turnoActual = 1;
     }
 
-    // --- Gestión de fases ---
-
     public void cambiarFase(FaseDeTurno nuevaFase) {
         this.faseActual = nuevaFase;
     }
@@ -61,8 +59,6 @@ public class Juego {
     public void finalizarFaseJugador() {
         estadoPartida.finalizarFaseJugador(this);
     }
-
-    // --- Gestión de unidades ---
 
     public void agregarMech(Mech mech) {
         mechs.add(mech);
@@ -83,7 +79,7 @@ public class Juego {
     public List<Vek> getVeksVivos() {
         List<Vek> vivos = new ArrayList<>();
         for (Vek vek : veks) {
-            if (vek.getVidaActual() > 0) {
+            if (vek.estaVivo()) {
                 vivos.add(vek);
             }
         }
@@ -93,14 +89,12 @@ public class Juego {
     public List<Mech> getMechsVivos() {
         List<Mech> vivos = new ArrayList<>();
         for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
+            if (mech.estaVivo()) {
                 vivos.add(mech);
             }
         }
         return vivos;
     }
-
-    // --- Ataques anunciados ---
 
     public void agregarAtaqueAnunciado(AtaqueAnunciado ataque) {
         ataquesAnunciados.add(ataque);
@@ -114,8 +108,6 @@ public class Juego {
         ataquesAnunciados.clear();
     }
 
-    // --- Emergencia ---
-
     public void agregarPuntoEmergencia(PuntoEmergencia punto) {
         puntosEmergencia.add(punto);
     }
@@ -127,8 +119,6 @@ public class Juego {
     public void limpiarPuntosEmergencia() {
         puntosEmergencia.clear();
     }
-
-    // --- Turnos ---
 
     public int getTurnoActual() {
         return turnoActual;
@@ -142,11 +132,9 @@ public class Juego {
         return turnoActual > TURNOS_TOTALES;
     }
 
-    // --- Mechs: turno y ataques ---
-
     public void reiniciarTurnosDeMechs() {
         for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
+            if (mech.estaVivo()) {
                 mech.reiniciarTurno();
             }
         }
@@ -155,8 +143,6 @@ public class Juego {
     public void iniciarAtaque(Mech mech, Casilla objetivo) {
         mech.iniciarAtaque(objetivo, tablero);
     }
-
-    // --- Acceso a componentes ---
 
     public Tablero getTablero() {
         return tablero;
@@ -170,8 +156,6 @@ public class Juego {
         return controladorDeshacer;
     }
 
-    // --- Verificación de fin de partida ---
-
     public void verificarFinDePartida() {
         if (redElectrica.getEnergia() <= 0) {
             cambiarEstadoDePartida(new Derrota());
@@ -180,7 +164,7 @@ public class Juego {
 
         boolean todosMechsMuertos = true;
         for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
+            if (mech.estaVivo()) {
                 todosMechsMuertos = false;
                 break;
             }

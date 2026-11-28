@@ -1,13 +1,13 @@
 package edu.fiuba.algo3.modelo.terreno;
 
 import edu.fiuba.algo3.modelo.casilla.Destino;
-import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.CasillaOcupadaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
+
 public class Montania implements Terreno {
 
     public void recibir(Unidad unidad, Destino casilla) {
@@ -29,10 +29,20 @@ public class Montania implements Terreno {
         tablero.empujar(actual, direccion);
         return null;
     }
-    
+
     @Override
     public char obtenerSimbolo() {
         return 'M';
+    }
+
+    @Override
+    public boolean bloqueaMovimiento() {
+        return true;
+    }
+
+    @Override
+    public boolean esHostilParaTerrestre() {
+        return false;
     }
 
 }

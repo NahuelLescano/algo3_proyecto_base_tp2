@@ -1,14 +1,18 @@
 package edu.fiuba.algo3.entrega_1;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
+import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.modelo.unidad.VekFactory;
 
 public class TableroUnitTest {
 
@@ -50,13 +54,13 @@ public class TableroUnitTest {
     }
 
     @Test
-    void tableroNoPuedeEmpujarHaciaUnaCasillaInexistente() {
+    void empujarHaciaUnaCasillaInexistenteNoMueveLaUnidad() {
         Tablero tablero = crearTablero();
+        Vek vek = new VekFactory().crearSaltador();
         Posicion origen = new Posicion(0, 7);
+        tablero.colocarUnidad(vek, origen);
 
-        assertThrows(
-                AccionInvalidaException.class,
-                () -> tablero.empujar(origen, Direccion.ESTE)
-        );
+        assertDoesNotThrow(() -> tablero.empujar(origen, Direccion.ESTE));
+        assertEquals(origen, vek.posicion());
     }
 }
