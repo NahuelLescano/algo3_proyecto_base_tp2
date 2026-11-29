@@ -1,26 +1,16 @@
 package edu.fiuba.algo3.modelo.partida;
 
-import java.util.List;
-
 public class FaseResolucion implements FaseDeTurno {
 
     @Override
     public void ejecutar(Juego juego) {
-        // Ejecutar los ataques anunciados en el orden en que fueron anunciados.
-        // Un Vek muerto antes de su turno no ataca (verificado dentro de AtaqueAnunciado).
-        List<AtaqueAnunciado> ataques = juego.getAtaquesAnunciados();
-
-        for (AtaqueAnunciado ataque : ataques) {
+        // Los ataques se ejecutan en el orden anunciado.
+        // Un Vek muerto antes de su turno no ataca (lo verifica AtaqueAnunciado).
+        for (AtaqueAnunciado ataque : juego.getAtaquesAnunciados()) {
             ataque.ejecutar(juego.getTablero());
         }
 
         juego.limpiarAtaquesAnunciados();
-
-        // Verificar si la partida terminó después de resolver los ataques
-        juego.verificarFinDePartida();
-
-        if (juego.estaEnCurso()) {
-            juego.cambiarFase(new FaseEmergencia());
-        }
+        juego.cambiarFase(new FaseEmergencia());
     }
 }

@@ -2,36 +2,35 @@ package edu.fiuba.algo3.modelo.partida;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.estructura.RedElectrica;
+import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 
 public class Juego {
-    private static final int TURNOS_TOTALES = 5;
-
     private Tablero tablero;
     private RedElectrica redElectrica;
     private EstadoPartida estadoPartida;
     private FaseDeTurno faseActual;
-
     private List<Mech> mechs;
     private List<Vek> veks;
     private List<AtaqueAnunciado> ataquesAnunciados;
     private List<PuntoEmergencia> puntosEmergencia;
-
     private ControladorDeshacer controladorDeshacer;
-    private int turnoActual;
+    private ContadorDeTurnos turnos;
 
-    public Juego(Tablero tablero, RedElectrica redElectrica) {
+    public Juego(Tablero tablero, RedElectrica redElectrica, List<Mech> mechs,
+                 List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, Random random) {
         this.tablero = tablero;
         this.redElectrica = redElectrica;
-        this.tablero.registrarObservadorEnEdificios(redElectrica);
+        this.mechs = mechs;
+        this.turnos = turnos;
 
-        this.mechs = new ArrayList<>();
         this.veks = new ArrayList<>();
         this.ataquesAnunciados = new ArrayList<>();
         this.puntosEmergencia = new ArrayList<>();
@@ -39,7 +38,12 @@ public class Juego {
 
         this.estadoPartida = new EnCurso();
         this.faseActual = new FaseVek();
-        this.turnoActual = 1;
+
+        tablero.registrarObservadorEnEdificios(redElectrica);
+        for (Mech mech : mechs) {
+            tablero.colocarUnidad(mech, tablero.sueloLibreAlAzar(random));
+        }
+        condiciones.forEach(condicion -> condicion.vigilarPara(this));
     }
 
     // --- Gestión de fases ---
@@ -49,13 +53,11 @@ public class Juego {
     }
 
     public void cambiarEstadoDePartida(EstadoPartida nuevoEstado) {
-        this.estadoPartida = nuevoEstado;
+        this.estadoPartida = estadoPartida.cambiarA(nuevoEstado);
     }
 
     public void ejecutarFaseActual() {
-        if (estadoPartida.estaEnCurso()) {
-            faseActual.ejecutar(this);
-        }
+        estadoPartida.ejecutar(faseActual, this);
     }
 
     public void finalizarFaseJugador() {
@@ -64,20 +66,15 @@ public class Juego {
 
     // --- Gestión de unidades ---
 
-    public void agregarMech(Mech mech) {
-        mechs.add(mech);
+    public void agregarVek(Vek vek) { 
+        veks.add(vek); 
     }
-
-    public void agregarVek(Vek vek) {
-        veks.add(vek);
-    }
-
-    public List<Mech> getMechs() {
-        return mechs;
-    }
-
-    public List<Vek> getVeks() {
-        return veks;
+    
+    public List<Mech> getMechs() { 
+        return mechs; }
+    
+    public List<Vek> getVeks() { 
+        return veks; 
     }
 
     public List<Vek> getVeksVivos() {
@@ -130,31 +127,28 @@ public class Juego {
 
     // --- Turnos ---
 
-    public int getTurnoActual() {
-        return turnoActual;
+    public int getTurnoActual() { 
+        return turnos.getActual(); 
     }
 
-    public void avanzarTurno() {
-        turnoActual++;
+    public int getTurnosTotales() { 
+        return turnos.getTotal(); 
     }
 
-    public boolean completoTodosLosTurnos() {
-        return turnoActual > TURNOS_TOTALES;
+    public void avanzarTurno() { 
+        turnos.avanzar(); 
     }
 
     // --- Mechs: turno y ataques ---
 
     public void reiniciarTurnosDeMechs() {
-        for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
-                mech.reiniciarTurno();
-            }
-        }
+        mechs.forEach(Mech::reiniciarTurno);
     }
 
     public void iniciarAtaque(Mech mech, Casilla objetivo) {
         mech.iniciarAtaque(objetivo, tablero);
     }
+
 
     // --- Acceso a componentes ---
 
@@ -170,32 +164,4 @@ public class Juego {
         return controladorDeshacer;
     }
 
-    // --- Verificación de fin de partida ---
-
-    public void verificarFinDePartida() {
-        if (redElectrica.getEnergia() <= 0) {
-            cambiarEstadoDePartida(new Derrota());
-            return;
-        }
-
-        boolean todosMechsMuertos = true;
-        for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
-                todosMechsMuertos = false;
-                break;
-            }
-        }
-        if (todosMechsMuertos && !mechs.isEmpty()) {
-            cambiarEstadoDePartida(new Derrota());
-            return;
-        }
-
-        if (completoTodosLosTurnos()) {
-            cambiarEstadoDePartida(new Victoria());
-        }
-    }
-
-    public boolean estaEnCurso() {
-        return estadoPartida.estaEnCurso();
-    }
 }

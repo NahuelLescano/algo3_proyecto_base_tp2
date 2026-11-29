@@ -1,5 +1,8 @@
 package edu.fiuba.algo3.modelo.unidad;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -10,10 +13,12 @@ import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 import edu.fiuba.algo3.modelo.unidad.turno.Disponible;
 import edu.fiuba.algo3.modelo.unidad.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
+import edu.fiuba.algo3.modelo.unidad.avisos.*;
 
 public class Mech extends Unidad {
     private Arma arma;
     private EstadoTurnoMech estadoTurno;
+    private List<Avisos> avisos = new ArrayList<>();
 
     public Mech(int vida, Arma arma, Desplazamiento desplazamiento) {
         super(vida);
@@ -69,5 +74,15 @@ public class Mech extends Unidad {
     @Override
     public void hundirse(){
         agregarEstado(new Sumergido());
+    }
+
+    public void agregarAviso(Avisos aviso){
+        avisos.add(aviso);
+    }
+
+    @Override 
+    public void morir(){
+        super.morir();
+        avisos.forEach(Avisos::avisar);
     }
 }

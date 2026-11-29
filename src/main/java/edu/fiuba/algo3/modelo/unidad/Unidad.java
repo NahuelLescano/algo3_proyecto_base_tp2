@@ -60,6 +60,9 @@ public abstract class Unidad {
             danio = estado.modificar(danio);
         }
         vidaActual = Math.max(0, vidaActual - danio);
+        if (vidaActual == 0){
+            morir();
+        }
     }
 
     public int getVidaActual() {
