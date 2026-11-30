@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.tablero;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Posicion {
@@ -70,5 +72,18 @@ public class Posicion {
 
     public int getColumna() {
         return columna;
+    }
+
+    public List<Posicion> anillo(int radio) {
+        List<Posicion> anillo = new ArrayList<>();
+        for (int f = fila - radio; f <= fila + radio; f++) {
+            for (int c = columna - radio; c <= columna + radio; c++) {
+                Posicion candidata = new Posicion(f, c);
+                if (distanciaA(candidata) == radio) {
+                    anillo.add(candidata);
+                }
+            }
+        }
+        return anillo;
     }
 }

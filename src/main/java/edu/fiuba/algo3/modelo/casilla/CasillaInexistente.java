@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 
 import java.util.List;
 
@@ -61,4 +62,11 @@ public class CasillaInexistente implements Casilla {
         // No dibuja nada porque está fuera de los límites del tablero
     }
 
+    public void recibirEmergencia(Vek vek, List<Vek> enJuego) {
+    }
+
+    @Override
+    public void agregarSiEsEdificioA(List<Posicion> posiciones) {
+    }
+    
 }

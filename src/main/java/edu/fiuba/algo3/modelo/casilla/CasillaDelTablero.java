@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 
 import java.util.List;
 
@@ -86,5 +87,13 @@ public class CasillaDelTablero implements Casilla {
     public void dibujarEn(RenderizadorCasilla renderizador) {
         terreno.dibujarEn(renderizador);
         estado.dibujarEn(renderizador);
+    }
+    public void recibirEmergencia(Vek vek, List<Vek> enJuego) {
+        estado.recibirEmergencia(vek, this, enJuego);
+    }
+
+    @Override
+    public void agregarSiEsEdificioA(List<Posicion> posiciones) {
+        terreno.agregarSiEsEdificio(posicion, posiciones);
     }
 }

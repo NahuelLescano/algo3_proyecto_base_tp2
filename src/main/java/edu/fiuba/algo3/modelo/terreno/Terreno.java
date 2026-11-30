@@ -18,7 +18,9 @@ public interface Terreno {
     void recibirEmpuje(Unidad empujada, Destino destino);
     Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo);
     char obtenerSimbolo();
-    default void agregarSiEsSueloLibre(Casilla casilla, List<Casilla> casillas) {
-}
+
+    default void agregarSiEsSueloLibre(Casilla casilla, List<Casilla> casillas) {}
     void dibujarEn(RenderizadorCasilla renderizador);
+    default void agregarSiEsEdificio(Posicion posicion, List<Posicion> posiciones) {}
+
 }

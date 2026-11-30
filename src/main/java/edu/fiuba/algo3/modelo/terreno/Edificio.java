@@ -71,4 +71,8 @@ public class Edificio implements Terreno, Daniable {
         renderizador.dibujarEdificio(this.vida);
     }
 
+    @Override
+    public void agregarSiEsEdificio(Posicion posicion, List<Posicion> posiciones) {
+        posiciones.add(posicion);
+    }
 }

@@ -56,4 +56,7 @@ public class CasillaOcupada implements EstadoCasilla {
     public void dibujarEn(RenderizadorCasilla renderizador) {
         unidad.dibujarEn(renderizador);
     }
+    public void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego) {
+        unidad.recibirDanio(1);   
+    }
 }

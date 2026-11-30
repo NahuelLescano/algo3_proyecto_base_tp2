@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 
 import java.util.List;
 
@@ -22,4 +23,7 @@ public interface Casilla extends Destino {
     Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo);
     void agregarSiEsSueloLibreA(List<Casilla> casillas);
     void dibujarEn(RenderizadorCasilla renderizador);
+    void recibirEmergencia(Vek vek, List<Vek> enJuego);
+    void agregarSiEsEdificioA(List<Posicion> posiciones);
+
 }

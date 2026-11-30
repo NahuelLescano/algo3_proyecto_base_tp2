@@ -21,6 +21,7 @@ public interface EstadoCasilla {
     void recibirEmergencia(Vek vek, CasillaDelTablero casilla);
     void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas);
     void dibujarEn(RenderizadorCasilla renderizador);
+    void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego);
 
 }
  

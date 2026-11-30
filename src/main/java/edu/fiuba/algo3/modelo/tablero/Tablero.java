@@ -14,24 +14,29 @@ import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 
 public class Tablero {
 
     private Map<Posicion, Casilla> casillas;
+    private int radioMaximo;
 
     public Tablero(String[] mapa, ParserTablero parser) {
         if (mapa == null || mapa.length == 0) {
             throw new IllegalArgumentException("El mapa no puede ser nulo o vacío");
         }
         this.casillas = new HashMap<>();
+        int columnas = 0;
         for (int fila = 0; fila < mapa.length; fila++) {
             String linea = mapa[fila];
+            columnas = Math.max(columnas, linea.length());
             for (int columna = 0; columna < linea.length(); columna++) {
                 Posicion posicion = new Posicion(fila, columna);
                 Terreno terreno = parser.convertirCaracterATerreno(linea.charAt(columna));
                 casillas.put(posicion, new CasillaDelTablero(terreno, posicion));
             }
         }
+        this.radioMaximo = columnas + mapa.length;
     }
 
     public Casilla buscarCasilla(Posicion posicion) {
@@ -91,7 +96,22 @@ public class Tablero {
             }
             return candidatas.get(random.nextInt(candidatas.size())).getPosicion();
     }
-    // public void emergerEn(Posicion posicion, Unidad vek) {
-    //    buscarCasillaExistente(posicion).recibirEmergencia(vek);
-    // }
+
+    public void emergerEn(Posicion posicion, Vek vek, List<Vek> enJuego) {
+        buscarCasillaExistente(posicion).recibirEmergencia(vek, enJuego);
+    }
+
+    public Posicion edificioMasCercanoA(Posicion origen) {
+        for (int radio = 1; radio <= radioMaximo; radio++) {
+            List<Posicion> encontrados = new ArrayList<>();
+            for (Posicion candidata : origen.anillo(radio)) {
+                buscarCasilla(candidata).agregarSiEsEdificioA(encontrados);
+            }
+            if (!encontrados.isEmpty()) {
+                return encontrados.get(0);
+            }
+        }
+        return origen;   
+    }
+    
 }

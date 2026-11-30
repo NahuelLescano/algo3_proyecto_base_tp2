@@ -44,7 +44,11 @@ public class CasillaVacia implements EstadoCasilla {
         casilla.getTerreno().agregarSiEsSueloLibre(casilla, casillas);
     }
     @Override
-    public void dibujarEn(RenderizadorCasilla renderizador) {
+    public void dibujarEn(RenderizadorCasilla renderizador) {}
         // No hay unidad para dibujar
+
+    public void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego) {
+        casilla.ocupar(vek);
+        enJuego.add(vek);
     }
 }
