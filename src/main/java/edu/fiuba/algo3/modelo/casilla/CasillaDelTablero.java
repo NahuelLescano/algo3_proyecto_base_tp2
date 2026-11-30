@@ -9,6 +9,7 @@ import edu.fiuba.algo3.modelo.unidad.Unidad;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class CasillaDelTablero implements Casilla {
     private Posicion posicion;
@@ -79,5 +80,11 @@ public class CasillaDelTablero implements Casilla {
     @Override
     public void agregarSiEsSueloLibreA(List<Casilla> casillas) {
         estado.agregarSiEsSueloLibreA(this, casillas);
+    }
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        terreno.dibujarEn(renderizador);
+        estado.dibujarEn(renderizador);
     }
 }

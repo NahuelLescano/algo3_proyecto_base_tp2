@@ -4,6 +4,8 @@ import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Artilleria implements Arma {
 
@@ -27,5 +29,9 @@ public class Artilleria implements Arma {
     private boolean esObjetivoValido(Posicion origen, Posicion objetivo) {
         return origen.estaAlineadaCon(objetivo)
                 && origen.distanciaA(objetivo) >= distanciaMinima;
+    }
+    @Override
+    public void dibujarMech(RenderizadorCasilla renderizador, Mech mech) {
+        renderizador.dibujarMechArtillero(mech);
     }
 }

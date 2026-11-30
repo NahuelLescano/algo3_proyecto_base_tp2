@@ -6,8 +6,11 @@ import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.efecto.*;
 import edu.fiuba.algo3.modelo.arma.*;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public class EscupirAcido implements AtaqueVek {
     private final Disparo disparo; 
 
@@ -27,5 +30,9 @@ public class EscupirAcido implements AtaqueVek {
             actual = tablero.buscarCasilla(actual)
                             .avanzarDisparoEnLinea(actual, direccion, tablero, disparo);
         }
+    }
+    @Override
+    public void dibujarVek(RenderizadorCasilla renderizador, Vek vek) {
+        renderizador.dibujarLuciernaga(vek);
     }
 }

@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 import edu.fiuba.algo3.modelo.unidad.iavek.IAVek;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Vek extends Unidad {
     private final int movimiento;
@@ -29,5 +30,10 @@ public class Vek extends Unidad {
 
     @Override
     public void hundirse() { morir(); }
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        ataque.dibujarVek(renderizador, this);
+    }
 
 }

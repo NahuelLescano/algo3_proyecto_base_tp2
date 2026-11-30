@@ -9,6 +9,7 @@ import edu.fiuba.algo3.modelo.unidad.Unidad;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public interface Casilla extends Destino {
     Terreno getTerreno();
@@ -20,4 +21,5 @@ public interface Casilla extends Destino {
     void desocupar();
     Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo);
     void agregarSiEsSueloLibreA(List<Casilla> casillas);
+    void dibujarEn(RenderizadorCasilla renderizador);
 }

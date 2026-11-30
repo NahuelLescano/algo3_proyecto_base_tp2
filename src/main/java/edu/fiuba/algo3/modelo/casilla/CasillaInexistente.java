@@ -9,6 +9,8 @@ import edu.fiuba.algo3.modelo.unidad.Unidad;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public class CasillaInexistente implements Casilla {
     public static CasillaInexistente INSTANCIA = new CasillaInexistente();
 
@@ -51,6 +53,12 @@ public class CasillaInexistente implements Casilla {
 
     @Override
     public void agregarSiEsSueloLibreA(List<Casilla> casillas) {
+    }
+
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        // No dibuja nada porque está fuera de los límites del tablero
     }
 
 }

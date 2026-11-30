@@ -1,37 +1,37 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.vistas.VistaCasilla;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
 
 public class VistaTablero extends GridPane {
 
-    public VistaTablero(String[] mapa) {
-        for (int fila = 0; fila < mapa.length; fila++) {
-            for (int col = 0; col < mapa[fila].length(); col++) {
-                char tipo = mapa[fila].charAt(col);
-                String simbolo = (tipo == '-') ? "" : String.valueOf(tipo);
-                add(new VistaCasilla(emoji(simbolo), colorPara(tipo)), col, fila);
+    private static final int DIMENSION = 8;
+    private final Tablero tablero;
+    private final VistaCasilla[][] celdas;
+
+    public VistaTablero(Tablero tablero) {
+        this.tablero = tablero;
+        this.celdas = new VistaCasilla[DIMENSION][DIMENSION];
+
+        for (int fila = 0; fila < DIMENSION; fila++) {
+            for (int col = 0; col < DIMENSION; col++) {
+                VistaCasilla vistaCasilla = new VistaCasilla();
+                celdas[fila][col] = vistaCasilla;
+                add(vistaCasilla, col, fila);
             }
         }
+        actualizar();
     }
 
-    private String emoji(String simbolo){
-            switch (simbolo) {
-                case "E": return "🏢";
-                case "M": return "⛰️";
-                case "A": return "🌊";
-                case "X": return "☢";
-                default:  return "";
+    public void actualizar() {
+        for (int fila = 0; fila < DIMENSION; fila++) {
+            for (int col = 0; col < DIMENSION; col++) {
+                VistaCasilla vistaCasilla = celdas[fila][col];
+                vistaCasilla.limpiar();
+                tablero.buscarCasilla(new Posicion(fila, col)).dibujarEn(vistaCasilla);
             }
-    }
-
-    private Color colorPara(char tipo) {
-        switch (tipo) {
-            case 'E': return Color.web("#F2C14E");
-            case 'M': return Color.web("#9E9E9E");
-            case 'A': return Color.web("#7EC8E3");
-            case 'X': return Color.web("#A8E06C");
-            default:  return Color.web("#EEEEEE");
         }
     }
 }

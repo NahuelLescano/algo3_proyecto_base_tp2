@@ -8,6 +8,7 @@ import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 import edu.fiuba.algo3.modelo.unidad.estado.*;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public abstract class Unidad {
     private int vidaActual;
@@ -111,5 +112,10 @@ public abstract class Unidad {
             }
         }
         return true;
+    }
+    public abstract void dibujarEn(RenderizadorCasilla renderizador);
+
+    public int obtenerVida() {
+        return this.vidaActual;
     }
 }

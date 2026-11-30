@@ -9,6 +9,8 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public interface EstadoCasilla {
 
     void ocupar(Unidad unidad, CasillaDelTablero casilla);
@@ -18,5 +20,7 @@ public interface EstadoCasilla {
     Posicion avanzarDisparoEnLinea(CasillaDelTablero casilla, Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo);
     void recibirEmergencia(Vek vek, CasillaDelTablero casilla);
     void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas);
+    void dibujarEn(RenderizadorCasilla renderizador);
+
 }
  

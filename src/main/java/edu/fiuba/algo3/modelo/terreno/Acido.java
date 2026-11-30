@@ -7,6 +7,7 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.EfectoAcido;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Acido implements Terreno {
     public void recibir(Unidad unidad, Destino casilla) {
@@ -30,5 +31,10 @@ public class Acido implements Terreno {
     @Override
     public char obtenerSimbolo() {
         return 'X';
+    }
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        renderizador.dibujarAcido();
     }
 }

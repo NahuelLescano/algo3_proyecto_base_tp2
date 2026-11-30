@@ -12,6 +12,8 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public class Edificio implements Terreno, Daniable {
     private int vida;
     private List<ObservadorEdificio> observadores = new ArrayList<>();
@@ -63,6 +65,10 @@ public class Edificio implements Terreno, Daniable {
     @Override
     public char obtenerSimbolo() {
         return 'E';
+    }
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        renderizador.dibujarEdificio(this.vida);
     }
 
 }

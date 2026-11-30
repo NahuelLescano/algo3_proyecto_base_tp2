@@ -10,8 +10,13 @@ import edu.fiuba.algo3.modelo.unidad.Unidad;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Suelo implements Terreno {
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        renderizador.dibujarSuelo();
+    }
     @Override
     public void recibir(Unidad unidad, Destino casilla) {
         casilla.alojar(unidad);
@@ -40,3 +45,6 @@ public class Suelo implements Terreno {
         casillas.add(casilla);
     }
 }
+
+
+

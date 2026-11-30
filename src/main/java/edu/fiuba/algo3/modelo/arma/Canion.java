@@ -4,7 +4,9 @@ import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.efecto.*;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Canion implements Arma {
 
@@ -27,5 +29,9 @@ public class Canion implements Arma {
             actual = tablero.buscarCasilla(actual)
                             .avanzarDisparoEnLinea(actual, direccion, tablero, disparo);
         }
+    }
+    @Override
+    public void dibujarMech(RenderizadorCasilla renderizador, Mech mech) {
+        renderizador.dibujarMechCanon(mech);
     }
 }

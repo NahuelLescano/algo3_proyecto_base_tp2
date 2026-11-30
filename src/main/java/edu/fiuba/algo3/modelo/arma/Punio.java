@@ -4,6 +4,8 @@ import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Punio implements Arma {
 
@@ -13,5 +15,9 @@ public class Punio implements Arma {
         Direccion dir = origen.direccionHacia(objetivo);
         tablero.daniarEn(objetivo, 2);
         tablero.empujar(objetivo, dir);
+    }
+    @Override
+    public void dibujarMech(RenderizadorCasilla renderizador, Mech mech) {
+        renderizador.dibujarMechCombate(mech);
     }
 }

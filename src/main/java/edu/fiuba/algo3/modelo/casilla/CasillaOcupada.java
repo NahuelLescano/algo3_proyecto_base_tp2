@@ -7,6 +7,8 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 import java.util.List;
 public class CasillaOcupada implements EstadoCasilla {
 
@@ -48,5 +50,10 @@ public class CasillaOcupada implements EstadoCasilla {
 
     @Override
     public void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas) {
+    }
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        unidad.dibujarEn(renderizador);
     }
 }

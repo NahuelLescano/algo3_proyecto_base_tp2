@@ -10,6 +10,8 @@ import edu.fiuba.algo3.modelo.unidad.Unidad;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public interface Terreno {
     void recibir(Unidad unidad, Destino casilla);
     Terreno recibirImpacto(int danio);
@@ -18,4 +20,5 @@ public interface Terreno {
     char obtenerSimbolo();
     default void agregarSiEsSueloLibre(Casilla casilla, List<Casilla> casillas) {
 }
+    void dibujarEn(RenderizadorCasilla renderizador);
 }

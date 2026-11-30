@@ -9,6 +9,7 @@ import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class CasillaVacia implements EstadoCasilla {
 
@@ -41,5 +42,9 @@ public class CasillaVacia implements EstadoCasilla {
     @Override
     public void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas) {
         casilla.getTerreno().agregarSiEsSueloLibre(casilla, casillas);
+    }
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        // No hay unidad para dibujar
     }
 }

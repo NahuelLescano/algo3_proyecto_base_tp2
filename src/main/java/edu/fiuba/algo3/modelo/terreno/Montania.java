@@ -8,6 +8,8 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
 public class Montania implements Terreno {
 
     public void recibir(Unidad unidad, Destino casilla) {
@@ -33,6 +35,11 @@ public class Montania implements Terreno {
     @Override
     public char obtenerSimbolo() {
         return 'M';
+    }
+
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        renderizador.dibujarMontana();
     }
 
 }

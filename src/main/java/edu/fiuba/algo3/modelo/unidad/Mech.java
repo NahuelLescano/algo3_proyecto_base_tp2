@@ -14,6 +14,7 @@ import edu.fiuba.algo3.modelo.unidad.turno.Disponible;
 import edu.fiuba.algo3.modelo.unidad.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
 import edu.fiuba.algo3.modelo.unidad.avisos.*;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Mech extends Unidad {
     private Arma arma;
@@ -84,5 +85,9 @@ public class Mech extends Unidad {
     public void morir(){
         super.morir();
         avisos.forEach(Avisos::avisar);
+    }
+    @Override
+    public void dibujarEn(RenderizadorCasilla renderizador) {
+        arma.dibujarMech(renderizador, this);
     }
 }

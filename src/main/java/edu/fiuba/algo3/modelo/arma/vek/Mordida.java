@@ -4,6 +4,8 @@ import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Mordida implements AtaqueVek {
 
@@ -14,5 +16,9 @@ public class Mordida implements AtaqueVek {
             throw new AccionInvalidaException("Casilla fuera del tablero");
         }
         tablero.daniarEn(objetivo, 2);
+    }
+    @Override
+    public void dibujarVek(RenderizadorCasilla renderizador, Vek vek) {
+        renderizador.dibujarSaltador(vek);
     }
 }
