@@ -6,17 +6,26 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 public class VistaCasilla extends StackPane {
 
     private static final double TAMANIO = 64;
 
-    public VistaCasilla(String simbolo, Color fondo) {
+    public VistaCasilla(String emoji, Color fondo) {
         Rectangle rectangulo = new Rectangle(TAMANIO, TAMANIO, fondo);
         rectangulo.setStroke(Color.BLACK);
+        getChildren().add(rectangulo);
 
-        Label etiqueta = new Label(simbolo);
-        etiqueta.setFont(Font.font(18));
 
-        getChildren().addAll(rectangulo, etiqueta);
+        if (!emoji.isEmpty()) {
+            String codigo = Integer.toHexString(emoji.codePointAt(0));
+            String url = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/" + codigo + ".png";
+            ImageView icono = new ImageView(new Image(url, 36, 36, true, true, true));
+            getChildren().add(icono);
+        }
+
+
     }
 }

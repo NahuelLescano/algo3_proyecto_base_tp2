@@ -10,9 +10,19 @@ public class VistaTablero extends GridPane {
             for (int col = 0; col < mapa[fila].length(); col++) {
                 char tipo = mapa[fila].charAt(col);
                 String simbolo = (tipo == '-') ? "" : String.valueOf(tipo);
-                add(new VistaCasilla(simbolo, colorPara(tipo)), col, fila);
+                add(new VistaCasilla(emoji(simbolo), colorPara(tipo)), col, fila);
             }
         }
+    }
+
+    private String emoji(String simbolo){
+            switch (simbolo) {
+                case "E": return "🏢";
+                case "M": return "⛰️";
+                case "A": return "🌊";
+                case "X": return "☢";
+                default:  return "";
+            }
     }
 
     private Color colorPara(char tipo) {
