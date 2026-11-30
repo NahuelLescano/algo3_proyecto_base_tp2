@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.entrega_1;
 
+import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,6 +17,12 @@ class UnidadTest {
         public void hundirse() {
             morir();
         }
+
+        @Override
+        public void dibujarEn(RenderizadorCasilla renderizador) {
+
+        }
+
     }   // Creo una unidad de prueba de la clase abstracta Unidad, está probando el comportamiento de Veks y Mechs
 
     @Test
