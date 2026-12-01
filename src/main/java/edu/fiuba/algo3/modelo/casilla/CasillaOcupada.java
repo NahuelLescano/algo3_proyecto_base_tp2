@@ -1,15 +1,15 @@
 package edu.fiuba.algo3.modelo.casilla;
 
+import java.util.Optional;
+
+import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.excepciones.CasillaOcupadaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
-import java.util.List;
 public class CasillaOcupada implements EstadoCasilla {
 
     private Unidad unidad;
@@ -37,26 +37,30 @@ public class CasillaOcupada implements EstadoCasilla {
         destino.recibirEmpuje(unidad);
     }
 
-    @Override
-    public Posicion avanzarDisparoEnLinea(CasillaDelTablero casilla, Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
-        disparo.impactarA(this.unidad);
-        disparo.resolverPostImpacto(tablero, actual, direccion);
-        return null;
-    }
-
     public void recibirEmergencia(Vek vek, CasillaDelTablero casilla) {
         unidad.recibirDanio(1);
     }
 
     @Override
-    public void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas) {
+    public Optional<Unidad> obtenerUnidad() {
+        return Optional.of(unidad);
     }
 
     @Override
     public void dibujarEn(RenderizadorCasilla renderizador) {
         unidad.dibujarEn(renderizador);
     }
-    public void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego) {
-        unidad.recibirDanio(1);   
+
+    @Override
+    public void avanzarDisparoEnLinea(CasillaDelTablero casilla, Direccion direccion, Tablero tablero,
+            Disparo disparo) {
+        disparo.impactarA(this.unidad);
+        disparo.resolverPostImpacto(casilla, direccion, tablero);
+    }
+
+    @Override
+    public boolean tieneMechVivo() {
+        return this.unidad.esMech() && this.unidad.estaVivo();
+>>>>>>> refactor
     }
 }

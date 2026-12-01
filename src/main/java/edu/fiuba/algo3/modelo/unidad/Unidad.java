@@ -5,51 +5,88 @@ import java.util.List;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
+import edu.fiuba.algo3.modelo.tablero.Explorador;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
-import edu.fiuba.algo3.modelo.unidad.estado.*;
+import edu.fiuba.algo3.modelo.unidad.estado.Contaminada;
+import edu.fiuba.algo3.modelo.unidad.estado.EstadoUnidad;
+import edu.fiuba.algo3.modelo.unidad.estado.Sano;
+import edu.fiuba.algo3.modelo.unidad.estado.Sumergido;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public abstract class Unidad {
     private int vidaActual;
-    private Posicion posicion;
-    protected Desplazamiento desplazamiento;
-    private Casilla casilla = CasillaInexistente.INSTANCIA;
-    private List<EstadoUnidad> estados = new ArrayList<>();
-    private EstadoUnidad sano = new Sano();
-    private EstadoUnidad contaminada = new Contaminada();
+    private int movimiento;
+    private Desplazamiento desplazamiento;
+    private Casilla casilla;
+    private List<EstadoUnidad> estados;
+    private EstadoUnidad sano;
+    private EstadoUnidad contaminada;
 
     public Unidad(int vida) {
-        this.vidaActual = vida;
+        this(vida, 0, null);
     }
 
     public Unidad(int vida, Desplazamiento desplazamiento) {
-        this.vidaActual = vida;
-        this.desplazamiento = desplazamiento;
-        this.agregarEstado(new Sano());
+        this(vida, 0, desplazamiento);
     }
+
+    public abstract void dibujarEn(RenderizadorCasilla renderizador);
+
+    public Unidad(int vida, int movimiento, Desplazamiento desplazamiento) {
+        this.casilla = CasillaInexistente.INSTANCIA;
+        this.estados = new ArrayList<>();
+        this.sano = new Sano();
+        this.contaminada = new Contaminada();
+
+        this.vidaActual = vida;
+        this.movimiento = movimiento;
+        this.desplazamiento = desplazamiento;
+        if (desplazamiento != null) {
+            agregarEstado(sano);
+        }
+
+    }
+
+    public abstract void hundirse();
 
     public void asignarDesplazamiento(Desplazamiento desplazamiento) {
         this.desplazamiento = desplazamiento;
     }
 
+    public List<Posicion> casillasAlcanzables(Tablero tablero) {
+        Explorador explorador = new Explorador(tablero, this, movimiento);
+        explorador.desde(this.casilla);
+        return explorador.alcanzables();
+    }
+
+    public boolean puedeMoverseA(Posicion destino, Tablero tablero) {
+        return casillasAlcanzables(tablero).contains(destino);
+    }
+
+    public boolean puedeAtravesar(Casilla casilla) {
+        return desplazamiento != null && desplazamiento.puedeAtravesar(casilla);
+    }
+
+    public boolean puedeTerminarEn(Casilla casilla) {
+        return desplazamiento != null && desplazamiento.puedeTerminarEn(casilla);
+    }
+
     public void ubicarseEn(Casilla nueva) {
+        estados.removeIf(estado -> estado instanceof Sumergido);
         casilla.desocupar();
         casilla = nueva;
-    }
-
-    public Posicion posicion() {
-        return casilla.getPosicion();
-    }
-
-    protected Casilla obtenerCasillaActual() {
-        return this.casilla;
     }
 
     public void morir() {
         casilla.desocupar();
         casilla = CasillaInexistente.INSTANCIA;
         vidaActual = 0;
+    }
+
+    public Posicion posicionEn(Tablero tablero) {
+        return tablero.posicionDe(this.casilla);
     }
 
     public void recibirDanio(int danio) {
@@ -61,42 +98,42 @@ public abstract class Unidad {
             danio = estado.modificar(danio);
         }
         vidaActual = Math.max(0, vidaActual - danio);
-        if (vidaActual == 0){
+        if (vidaActual == 0) {
             morir();
         }
     }
 
     public int getVidaActual() {
-        return vidaActual;
+        return this.vidaActual;
+    }
+
+    public boolean estaVivo() {
+        return vidaActual > 0;
+    }
+
+    public boolean esMech() {
+        return false;
     }
 
     public void registrarMovimiento() {
     }
 
-    public void sufrir(Efecto efecto){
+    public void sufrir(Efecto efecto) {
         desplazamiento.afectar(efecto, this);
-    }
-
-    public void noPudeMoverme() {
     }
 
     protected List<EstadoUnidad> obtenerEstadosActuales() {
         return this.estados;
     }
 
-    protected void reemplazarEstados(List<EstadoUnidad> nuevosEstados) {
-        this.estados.clear();
-        this.estados.addAll(nuevosEstados);
-    }
-
-    public void agregarEstado(EstadoUnidad estado){
+    public void agregarEstado(EstadoUnidad estado) {
         estados.add(estado);
     }
 
-    public abstract void hundirse();
-
     public void contaminar() {
-        if (estados.contains(contaminada)) return;
+        if (estados.contains(contaminada)) {
+            return;
+        }
         quitarEstado(sano);
         agregarEstado(contaminada);
     }
@@ -113,9 +150,17 @@ public abstract class Unidad {
         }
         return true;
     }
-    public abstract void dibujarEn(RenderizadorCasilla renderizador);
 
     public int obtenerVida() {
         return this.vidaActual;
+    }
+
+    protected Casilla obtenerCasillaActual() {
+        return this.casilla;
+    }
+
+    protected void reemplazarEstados(List<EstadoUnidad> nuevosEstados) {
+        this.estados.clear();
+        this.estados.addAll(nuevosEstados);
     }
 }

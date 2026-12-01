@@ -25,10 +25,10 @@ public class Juego {
     private ContadorDeTurnos turnos;
 
     public Juego(Tablero tablero, RedElectrica redElectrica, List<Mech> mechs,
-                 List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, Random random) {
+            List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, Random random) {
         this.tablero = tablero;
         this.redElectrica = redElectrica;
-        this.mechs = mechs;
+        this.mechs = new ArrayList<>(mechs);
         this.turnos = turnos;
 
         this.veks = new ArrayList<>();
@@ -40,13 +40,11 @@ public class Juego {
         this.faseActual = new FaseVek();
 
         tablero.registrarObservadorEnEdificios(redElectrica);
-        for (Mech mech : mechs) {
+        for (Mech mech : this.mechs) {
             tablero.colocarUnidad(mech, tablero.sueloLibreAlAzar(random));
         }
         condiciones.forEach(condicion -> condicion.vigilarPara(this));
     }
-
-    // --- Gestión de fases ---
 
     public void cambiarFase(FaseDeTurno nuevaFase) {
         this.faseActual = nuevaFase;
@@ -66,21 +64,26 @@ public class Juego {
 
     // --- Gestión de unidades ---
 
-    public void agregarVek(Vek vek) { 
-        veks.add(vek); 
+    public void agregarVek(Vek vek) {
+        veks.add(vek);
     }
-    
-    public List<Mech> getMechs() { 
-        return mechs; }
-    
-    public List<Vek> getVeks() { 
-        return veks; 
+
+    public void agregarMech(Mech mech) {
+        mechs.add(mech);
+    }
+
+    public List<Mech> getMechs() {
+        return mechs;
+    }
+
+    public List<Vek> getVeks() {
+        return veks;
     }
 
     public List<Vek> getVeksVivos() {
         List<Vek> vivos = new ArrayList<>();
         for (Vek vek : veks) {
-            if (vek.getVidaActual() > 0) {
+            if (vek.estaVivo()) {
                 vivos.add(vek);
             }
         }
@@ -90,14 +93,12 @@ public class Juego {
     public List<Mech> getMechsVivos() {
         List<Mech> vivos = new ArrayList<>();
         for (Mech mech : mechs) {
-            if (mech.getVidaActual() > 0) {
+            if (mech.estaVivo()) {
                 vivos.add(mech);
             }
         }
         return vivos;
     }
-
-    // --- Ataques anunciados ---
 
     public void agregarAtaqueAnunciado(AtaqueAnunciado ataque) {
         ataquesAnunciados.add(ataque);
@@ -110,8 +111,6 @@ public class Juego {
     public void limpiarAtaquesAnunciados() {
         ataquesAnunciados.clear();
     }
-
-    // --- Emergencia ---
 
     public void agregarPuntoEmergencia(PuntoEmergencia punto) {
         puntosEmergencia.add(punto);
@@ -127,28 +126,29 @@ public class Juego {
 
     // --- Turnos ---
 
-    public int getTurnoActual() { 
-        return turnos.getActual(); 
+    public int getTurnoActual() {
+        return turnos.getActual();
     }
 
-    public int getTurnosTotales() { 
-        return turnos.getTotal(); 
+    public int getTurnosTotales() {
+        return turnos.getTotal();
     }
 
-    public void avanzarTurno() { 
-        turnos.avanzar(); 
+    public void avanzarTurno() {
+        turnos.avanzar();
     }
-
-    // --- Mechs: turno y ataques ---
 
     public void reiniciarTurnosDeMechs() {
-        mechs.forEach(Mech::reiniciarTurno);
+        for (Mech mech : mechs) {
+            if (mech.estaVivo()) {
+                mech.reiniciarTurno();
+            }
+        }
     }
 
     public void iniciarAtaque(Mech mech, Casilla objetivo) {
         mech.iniciarAtaque(objetivo, tablero);
     }
-
 
     // --- Acceso a componentes ---
 
@@ -164,4 +164,7 @@ public class Juego {
         return controladorDeshacer;
     }
 
+    public boolean estaEnCurso() {
+        return estadoPartida.estaEnCurso();
+    }
 }

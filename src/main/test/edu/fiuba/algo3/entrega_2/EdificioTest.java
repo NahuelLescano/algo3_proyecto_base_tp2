@@ -30,7 +30,7 @@ public class EdificioTest {
 
         Vek vek = new VekFactory().crearSaltador();
         tablero.colocarUnidad(vek, posicion);
-        assertEquals(posicion, vek.posicion());
+        assertEquals(posicion, vek.posicionEn(tablero));
     }
 
     @Test
@@ -81,6 +81,6 @@ public class EdificioTest {
 
         assertEquals(4, red.getEnergia());
         assertEquals(1, empujada.getVidaActual());
-        assertEquals(new Posicion(3, 2), empujada.posicion()); // no se movió
+        assertEquals(new Posicion(3, 2), empujada.posicionEn(tablero)); // no se movió
     }
 }

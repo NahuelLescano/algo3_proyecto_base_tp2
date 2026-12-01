@@ -1,18 +1,18 @@
 package edu.fiuba.algo3.modelo.terreno;
 
-import edu.fiuba.algo3.modelo.casilla.Casilla;
-import edu.fiuba.algo3.modelo.casilla.Destino;
-import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
-import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.unidad.Unidad;
-
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.Destino;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
-public class Suelo implements Terreno {
+public class Suelo extends TerrenoTransitable {
+    private static final char SIMBOLO = '-';
+
     @Override
     public void dibujarEn(RenderizadorCasilla renderizador) {
         renderizador.dibujarSuelo();
@@ -22,22 +22,14 @@ public class Suelo implements Terreno {
         casilla.alojar(unidad);
     }
 
-    public void recibirEmpuje(Unidad empujada, Destino destino) {
-        recibir(empujada, destino);
-    }
-
-    public Terreno recibirImpacto(int danio) {
-        return this;
-    }
-
-    @Override
-    public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
-        return actual.desplazar(direccion);
-    }
-    
     @Override
     public char obtenerSimbolo() {
-        return '-';
+        return SIMBOLO;
+    }
+
+    @Override
+    public void avanzarDisparoEnLinea(Casilla actual, Direccion direccion, Tablero tablero, Disparo disparo) {
+        tablero.vecinaEn(actual, direccion).avanzarDisparoEnLinea(direccion, tablero, disparo);
     }
 
     @Override

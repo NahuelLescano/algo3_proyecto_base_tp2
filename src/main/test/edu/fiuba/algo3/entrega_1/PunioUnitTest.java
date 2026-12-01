@@ -1,71 +1,65 @@
 package edu.fiuba.algo3.entrega_1;
 
-import edu.fiuba.algo3.modelo.arma.Punio;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
-import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
-import edu.fiuba.algo3.modelo.tablero.Tablero;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import edu.fiuba.algo3.modelo.arma.Punio;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public class PunioUnitTest {
 
     @Test
-    void punioDaniaDosPuntosDeVidaAlObjetivo() {
+    public void punioDaniaDosPuntosDeVidaAlObjetivo() {
         Tablero tableroMock = mock(Tablero.class);
-        Punio punio = new Punio();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
+        Casilla destino = mock(Casilla.class);
 
-        Posicion origen = new Posicion(2, 2);
-        Posicion objetivo = new Posicion(2, 3);
+        when(tableroMock.sonAdyacentes(origen, objetivo)).thenReturn(true);
+        when(tableroMock.direccionEntre(origen, objetivo)).thenReturn(Direccion.ESTE);
+        when(tableroMock.vecinaEn(objetivo, Direccion.ESTE)).thenReturn(destino);
 
-        punio.atacar(tableroMock, origen, objetivo);
+        new Punio().atacar(tableroMock, origen, objetivo);
 
-        verify(tableroMock).daniarEn(objetivo, 2);
+        verify(objetivo).recibirImpacto(2);
     }
 
     @Test
-    void punioEmpujaAlObjetivoEnLaDireccionDelAtaque() {
+    public void punioEmpujaAlObjetivoEnLaDireccionDelAtaque() {
         Tablero tableroMock = mock(Tablero.class);
-        Punio punio = new Punio();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
+        Casilla destino = mock(Casilla.class);
 
-        Posicion origen = new Posicion(2, 2);
-        Posicion objetivo = new Posicion(2, 3);
+        when(tableroMock.sonAdyacentes(origen, objetivo)).thenReturn(true);
+        when(tableroMock.direccionEntre(origen, objetivo)).thenReturn(Direccion.ESTE);
+        when(tableroMock.vecinaEn(objetivo, Direccion.ESTE)).thenReturn(destino);
 
-        punio.atacar(tableroMock, origen, objetivo);
+        new Punio().atacar(tableroMock, origen, objetivo);
 
-        verify(tableroMock).empujar(objetivo, Direccion.ESTE);
+        verify(objetivo).empujarHacia(destino);
     }
 
     @Test
-    void punioNoPuedeAtacarUnaPosicionNoAdyacente() {
+    public void punioNoPuedeAtacarUnaCasillaNoAdyacente() {
         Tablero tableroMock = mock(Tablero.class);
-        Punio punio = new Punio();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
 
-        Posicion origen = new Posicion(2, 2);
-        Posicion objetivo = new Posicion(2, 4);
+        when(tableroMock.sonAdyacentes(origen, objetivo)).thenReturn(false);
 
         assertThrows(
-            AtaqueInvalidoException.class,
-            () -> punio.atacar(tableroMock, origen, objetivo)
-        );
+                AtaqueInvalidoException.class,
+                () -> new Punio().atacar(tableroMock, origen, objetivo));
 
-    }
-
-    @Test
-    void punioNoPuedeAtacarEnDiagonal() {
-        Tablero tableroMock = mock(Tablero.class);
-        Punio punio = new Punio();
-
-        Posicion origen = new Posicion(2, 2);
-        Posicion objetivo = new Posicion(3, 3);
-
-        assertThrows(
-            AtaqueInvalidoException.class,
-            () -> punio.atacar(tableroMock, origen, objetivo)
-        );
-
+        verifyNoInteractions(objetivo);
     }
 }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Posicion {
+public class Posicion implements Comparable<Posicion> {
     private int columna;
     private int fila;
 
@@ -14,26 +14,12 @@ public class Posicion {
     }
 
     public Posicion desplazar(Direccion direccion) {
-        return new Posicion(
-                fila + direccion.getDesplazamientoEnFila(),
-                columna + direccion.getDesplazamientoEnColumna());
+        return new Posicion(direccion.calcularDesplazamientoFila(this.fila),
+                direccion.calcularDesplazamientoColumna(this.columna));
     }
 
     public Direccion direccionHacia(Posicion objetivo) {
-
-        int dFila = objetivo.getFila() - this.fila;
-        int dColumna = objetivo.getColumna() - this.columna;
-
-        if (dFila == 0 && dColumna > 0)
-            return Direccion.ESTE;
-        if (dFila == 0 && dColumna < 0)
-            return Direccion.OESTE;
-        if (dColumna == 0 && dFila > 0)
-            return Direccion.NORTE;
-        if (dColumna == 0 && dFila < 0)
-            return Direccion.SUR;
-
-        throw new IllegalArgumentException("Las posiciones no están alineadas");
+        return Direccion.segun(objetivo.fila - this.fila, objetivo.columna - this.columna);
     }
 
     public boolean esAdyacenteA(Posicion otra) {
@@ -42,36 +28,38 @@ public class Posicion {
 
         return distancia == 1;
     }
-    
+
     public int distanciaA(Posicion otra) {
         int dFila = Math.abs(otra.fila - this.fila);
         int dColumna = Math.abs(otra.columna - this.columna);
 
         return dFila + dColumna;
     }
-    
+
     public boolean estaAlineadaCon(Posicion otra) {
         return this.fila == otra.fila || this.columna == otra.columna;
     }
 
     @Override
     public boolean equals(Object objeto) {
-        if (this == objeto) return true;
-        if (!(objeto instanceof Posicion)) return false;
+        if (this == objeto)
+            return true;
+        if (!(objeto instanceof Posicion))
+            return false;
         Posicion otra = (Posicion) objeto;
         return fila == otra.fila && columna == otra.columna;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(fila, columna);
-    }
-    public int getFila() {
-        return fila;
+        return Objects.hash(this.fila, this.columna);
     }
 
-    public int getColumna() {
-        return columna;
+    @Override
+    public int compareTo(Posicion otraPosicion) {
+        int porFila = Integer.compare(this.fila, otraPosicion.fila);
+        if (porFila != 0) return porFila;
+        return Integer.compare(this.columna, otraPosicion.columna);
     }
 
     public List<Posicion> anillo(int radio) {

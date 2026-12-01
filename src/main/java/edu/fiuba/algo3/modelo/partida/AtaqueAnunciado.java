@@ -1,13 +1,13 @@
 package edu.fiuba.algo3.modelo.partida;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
 public class AtaqueAnunciado {
-    private final Vek vek;
-    private final Direccion direccion;
+    private Vek vek;
+    private Direccion direccion;
 
     public AtaqueAnunciado(Vek vek, Direccion direccion) {
         this.vek = vek;
@@ -15,16 +15,14 @@ public class AtaqueAnunciado {
     }
 
     public void ejecutar(Tablero tablero) {
-        if (vek.getVidaActual() <= 0) {
+        if (!vek.estaVivo()) {
             return;
         }
 
-        Posicion origen = vek.posicion();
-        Posicion objetivo = origen.desplazar(direccion);
-        vek.ejecutarAtaque(tablero, origen, objetivo);
+        vek.ejecutarAtaque(tablero, direccion);
     }
 
-    public Posicion obtenerCasillaObjetivo(Tablero tablero) {
-        return vek.posicion().desplazar(direccion);
+    public Casilla obtenerCasillaObjetivo(Tablero tablero) {
+        return vek.casillaAdyacenteEn(this.direccion, tablero);
     }
 }

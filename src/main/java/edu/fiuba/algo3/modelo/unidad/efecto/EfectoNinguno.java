@@ -1,11 +1,17 @@
 package edu.fiuba.algo3.modelo.unidad.efecto;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.unidad.efecto.Efecto;
 
-public class EfectoNinguno extends Efecto{
-    public EfectoNinguno(){}
-    public void aplicarEfecto(Unidad unidad){
-    
-    } 
+public class EfectoNinguno implements Efecto {
+
+    @Override
+    public void aplicarEfecto(Unidad unidad) {
+    }
+
+    @Override
+    public void postImpacto(Casilla casilla, Direccion direccion, Tablero tablero) {
+    }
 }
