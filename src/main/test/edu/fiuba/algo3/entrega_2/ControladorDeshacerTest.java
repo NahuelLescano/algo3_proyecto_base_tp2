@@ -1,5 +1,11 @@
 package edu.fiuba.algo3.entrega_2;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -7,9 +13,6 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.MechFactory;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class ControladorDeshacerTest {
     @Test
@@ -41,7 +44,7 @@ public class ControladorDeshacerTest {
 
         // Assert: Volvió a (2,2), no recibe doble daño (no está Contaminada) y puede
         // volver a moverse
-        assertEquals(origen, mech.posicion());
+        assertEquals(origen, mech.posicionEn(tablero));
         mech.recibirDanio(1);
         assertEquals(2, mech.getVidaActual()); // Vida base 3 - 1 = 2 (si siguiera contaminada sería 1)
         assertDoesNotThrow(() -> mech.mover(new Posicion(2, 1), tablero, controlador));

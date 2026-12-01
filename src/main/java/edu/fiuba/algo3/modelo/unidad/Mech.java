@@ -14,7 +14,7 @@ import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
 public class Mech extends Unidad {
     private static final int MOVIMIENTO = 3;
 
-    private final Arma arma;
+    private Arma arma;
     private EstadoTurnoMech estadoTurno;
 
     public Mech(int vida, Arma arma, Desplazamiento desplazamiento) {
@@ -54,20 +54,23 @@ public class Mech extends Unidad {
 
     public void restaurarDesdeMemento(MementoMech memento, Tablero tablero) {
         obtenerCasillaActual().desocupar();
-        Casilla casillaAnterior = memento.getCasillaAnterior();
-        tablero.colocarUnidad(this, casillaAnterior.getPosicion());
+        memento.getCasillaAnterior().ocupar(this);
         reemplazarEstados(memento.getEstadosAnteriores());
     }
 
     public void ejecutarDesplazamiento(Casilla destino, Tablero tablero) {
-        tablero.moverUnidad(this, destino.getPosicion());
+        destino.ocupar(this);
     }
 
     public void iniciarAtaque(Casilla objetivo, Tablero tablero) {
-        Posicion objetivoDeAtaque = objetivo.getPosicion();
         if (puedeAtacar()) {
-            this.arma.atacar(tablero, this.posicion(), objetivoDeAtaque);
+            this.arma.atacar(tablero, obtenerCasillaActual(), objetivo);
         }
+    }
+
+    @Override
+    public boolean esMech() {
+        return true;
     }
 
     @Override

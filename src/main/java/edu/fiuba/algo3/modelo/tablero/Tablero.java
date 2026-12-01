@@ -1,143 +1,97 @@
 package edu.fiuba.algo3.modelo.tablero;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Deque;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.CasillaDelTablero;
-import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
 import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
-import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
-import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 
 public class Tablero {
+    private Mapa mapa;
 
-    // TODO: leve, pero podriamos crear una clase mapa, en vez de tener la variable aca
-    private final Map<Posicion, Casilla> casillas;
-
-    public Tablero(String[] mapa, ParserTablero parser) {
-        if (mapa == null || mapa.length == 0) {
+    public Tablero(String[] mapaTexto, ParserTablero parser) {
+        if (mapaTexto == null || mapaTexto.length == 0) {
             throw new IllegalArgumentException("El mapa no puede ser nulo o vacío");
         }
-        this.casillas = new HashMap<>();
-        for (int fila = 0; fila < mapa.length; fila++) {
-            String linea = mapa[fila];
+
+        this.mapa = new Mapa();
+        for (int fila = 0; fila < mapaTexto.length; fila++) {
+            String linea = mapaTexto[fila];
             for (int columna = 0; columna < linea.length(); columna++) {
                 Posicion posicion = new Posicion(fila, columna);
                 Terreno terreno = parser.convertirCaracterATerreno(linea.charAt(columna));
-                casillas.put(posicion, new CasillaDelTablero(terreno, posicion));
+                this.mapa.agregar(posicion, new CasillaDelTablero(terreno));
             }
         }
     }
 
     public Casilla buscarCasilla(Posicion posicion) {
-        return casillas.getOrDefault(posicion, CasillaInexistente.INSTANCIA);
+        return this.mapa.buscarCasilla(posicion);
     }
 
-    private Casilla buscarCasillaExistente(Posicion posicion) {
-        Casilla casilla = buscarCasilla(posicion);
-        if (casilla == CasillaInexistente.INSTANCIA) {
-            throw new AccionInvalidaException("Casilla fuera del tablero");
-        }
-        return casilla;
+    public Casilla vecinaEn(Casilla origen, Direccion direccion) {
+        return this.mapa.vecinaEn(origen, direccion);
+    }
+
+    public List<Casilla> vecinasDe(Casilla origen) {
+        return this.mapa.vecinasDe(origen);
+    }
+
+    public boolean sonAdyacentes(Casilla a, Casilla b) {
+        return this.mapa.sonAdyacentes(a, b);
+    }
+
+    public boolean estaADistanciaMinima(Casilla a, Casilla b, int distanciaMinima) {
+        return this.mapa.estaADistanciaMinima(a, b, distanciaMinima);
+    }
+
+    public Direccion direccionEntre(Casilla origen, Casilla destino) {
+        return this.mapa.direccionEntre(origen, destino);
+    }
+
+    public void agregarPosicionDe(Casilla casilla, Collection<Posicion> destino) {
+        this.mapa.agregarPosicionDe(casilla, destino);
     }
 
     public void colocarUnidad(Unidad unidad, Posicion posicion) {
-        buscarCasillaExistente(posicion).ocupar(unidad);
-    }
-
-    public void daniarEn(Posicion posicion, int danio) {
-        buscarCasillaExistente(posicion).recibirImpacto(danio);
+        this.buscarCasilla(posicion).ocupar(unidad);
     }
 
     public void moverUnidad(Unidad unidad, Posicion posicion) {
-        buscarCasillaExistente(posicion).ocupar(unidad);
+        this.buscarCasilla(posicion).ocupar(unidad);
+    }
+
+    public void daniarEn(Posicion posicion, int danio) {
+        this.buscarCasilla(posicion).recibirImpacto(danio);
     }
 
     public void empujar(Posicion origen, Direccion direccion) {
-        Casilla casillaOrigen = buscarCasilla(origen);
-        Casilla casillaDestino = buscarCasilla(origen.desplazar(direccion));
-
-        if (casillaOrigen == CasillaInexistente.INSTANCIA
-                || casillaDestino == CasillaInexistente.INSTANCIA) {
-            return;
-        }
-
+        Casilla casillaOrigen = this.buscarCasilla(origen);
+        Casilla casillaDestino = this.buscarCasilla(origen.desplazar(direccion));
         casillaOrigen.empujarHacia(casillaDestino);
     }
 
+    public boolean estanAlineadas(Casilla a, Casilla b) {
+        return this.mapa.estanAlineadas(a, b);
+    }
+
     public void registrarObservadorEnEdificios(ObservadorEdificio observador) {
-        for (Casilla casilla : casillas.values()) {
-            // TODO: rompe tell dont ask y hace una conversion de tipos despues
-            Terreno terreno = casilla.getTerreno();
-            if (terreno instanceof Edificio) {
-                ((Edificio) terreno).agregarObservador(observador);
-            }
-        }
+        this.mapa.casillas().forEach(casilla -> casilla.registrarObservador(observador));
     }
 
     public Collection<Casilla> getCasillas() {
-        return Collections.unmodifiableCollection(casillas.values());
+        return this.mapa.casillas();
     }
 
     public List<Posicion> casillasAlcanzables(Unidad unidad, int rango) {
-        List<Posicion> alcanzables = new ArrayList<>();
+        Explorador exp = new Explorador(this, unidad, rango);
+        return exp.alcanzables();
+    }
 
-        if (unidad == null || rango <= 0) {
-            return alcanzables;
-        }
-
-        Posicion origen = unidad.posicion();
-        if (buscarCasilla(origen) == CasillaInexistente.INSTANCIA) {
-            return alcanzables;
-        }
-
-        Map<Posicion, Integer> distancia = new HashMap<>();
-        Deque<Posicion> pendientes = new ArrayDeque<>();
-
-        distancia.put(origen, 0);
-        pendientes.add(origen);
-
-        while (!pendientes.isEmpty()) {
-            Posicion actual = pendientes.poll();
-            int pasos = distancia.get(actual);
-
-            if (pasos >= rango) {
-                continue;
-            }
-
-            for (Direccion direccion : Direccion.values()) {
-                Posicion vecina = actual.desplazar(direccion);
-                Casilla casilla = buscarCasilla(vecina);
-
-                if (casilla == CasillaInexistente.INSTANCIA || distancia.containsKey(vecina)) {
-                    continue;
-                }
-                if (!unidad.puedeAtravesar(casilla)) {
-                    continue;
-                }
-
-                distancia.put(vecina, pasos + 1);
-                pendientes.add(vecina);
-
-                if (unidad.puedeTerminarEn(casilla)) {
-                    alcanzables.add(vecina);
-                }
-            }
-        }
-
-        alcanzables.sort(Comparator.comparingInt(Posicion::getFila)
-                .thenComparingInt(Posicion::getColumna));
-
-        return alcanzables;
+    public Posicion posicionDe(Casilla casilla) {
+        return this.mapa.posicionDe(casilla);
     }
 }

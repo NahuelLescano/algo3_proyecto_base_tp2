@@ -18,7 +18,7 @@ public class FaseVek implements FaseDeTurno {
         for (Vek vek : veksVivos) {
             DecisionVek decision = ia.decidir(vek, tablero);
 
-            if (!decision.getDestino().equals(vek.posicion())) {
+            if (!decision.getDestino().equals(vek.posicionEn(tablero))) {
                 tablero.moverUnidad(vek, decision.getDestino());
             }
 

@@ -1,30 +1,24 @@
 package edu.fiuba.algo3.modelo.arma;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public class Canion implements Arma {
+    private Disparo disparo;
 
-    private Disparo disparo; 
-
-    public Canion(Disparo disparo){
+    public Canion(Disparo disparo) {
         this.disparo = disparo;
     }
 
     @Override
-    public void atacar(Tablero tablero, Posicion origen, Posicion objetivo) {
-        if (origen.equals(objetivo)) {
+    public void atacar(Tablero tablero, Casilla origen, Casilla objetivo) {
+        if (origen.equals(objetivo) || !tablero.estanAlineadas(origen, objetivo)) {
             throw new AtaqueInvalidoException("Ataque invalido");
         }
-
-        Direccion direccion = origen.direccionHacia(objetivo);
-        Posicion actual = origen.desplazar(direccion);
-
-        while (actual != null) {
-            actual = tablero.buscarCasilla(actual)
-                            .avanzarDisparoEnLinea(actual, direccion, tablero, disparo);
-        }
+        Direccion dir = tablero.direccionEntre(origen, objetivo);
+        Casilla primera = tablero.vecinaEn(origen, dir);
+        primera.avanzarDisparoEnLinea(dir, tablero, disparo);
     }
 }

@@ -1,25 +1,26 @@
 package edu.fiuba.algo3.entrega_1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+import edu.fiuba.algo3.modelo.arma.Punio;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.MechFactory;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VekFactory;
-import edu.fiuba.algo3.modelo.arma.Punio;
-
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class PunioTest {
 
     @Test
-    void punioCausaDosDanioYEmpujaUnaCasilla() {
+    public void punioCausaDosDanioYEmpujaUnaCasilla() {
         String[] mapa = {
-                "--------",
                 "--------",
                 "--------",
                 "--------",
@@ -40,11 +41,11 @@ public class PunioTest {
         mech.iniciarAtaque(tablero.buscarCasilla(new Posicion(2, 3)), tablero);
 
         assertEquals(vidaInicial - 2, luciernaga.getVidaActual());
-        assertEquals(new Posicion(2, 4), luciernaga.posicion());
+        assertEquals(new Posicion(2, 4), luciernaga.posicionEn(tablero));
     }
-    
+
     @Test
-    void punioNoPuedeAtacarFueraDelTablero() {
+    public void punioNoPuedeAtacarFueraDelTablero() {
         String[] mapa = {
                 "--------",
                 "--------",
@@ -60,12 +61,11 @@ public class PunioTest {
 
         Punio punio = new Punio();
 
-        Posicion origen = new Posicion(0, 7);
-        Posicion objetivo = new Posicion(0, 8);
+        Casilla origen = tablero.buscarCasilla(new Posicion(0, 8));
+        Casilla objetivo = tablero.buscarCasilla(new Posicion(0, 8));
 
         assertThrows(
-                AccionInvalidaException.class,
-                () -> punio.atacar(tablero, origen, objetivo)
-        );
+                AtaqueInvalidoException.class,
+                () -> punio.atacar(tablero, origen, objetivo));
     }
 }

@@ -18,7 +18,7 @@ public class ReglaAcercarseEdificio implements ReglaDeComportamiento {
             return null;
         }
 
-        Posicion mejorDestino = vek.posicion();
+        Posicion mejorDestino = vek.posicionEn(tablero);
         int mejorDistancia = distanciaAlEdificioMasCercano(mejorDestino, edificios);
 
         for (Posicion candidata : IAVek.candidatas(vek, tablero)) {
@@ -35,8 +35,8 @@ public class ReglaAcercarseEdificio implements ReglaDeComportamiento {
     private List<Posicion> posicionesDeEdificios(Tablero tablero) {
         List<Posicion> edificios = new ArrayList<>();
         for (Casilla casilla : tablero.getCasillas()) {
-            if (casilla.getTerreno() instanceof Edificio) {
-                edificios.add(casilla.getPosicion());
+            if (casilla.esEdificio()) {
+                tablero.agregarPosicionDe(casilla, edificios);
             }
         }
         return edificios;

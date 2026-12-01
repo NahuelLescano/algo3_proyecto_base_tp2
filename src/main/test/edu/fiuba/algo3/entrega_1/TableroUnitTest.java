@@ -2,10 +2,14 @@ package edu.fiuba.algo3.entrega_1;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
@@ -15,52 +19,51 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VekFactory;
 
 public class TableroUnitTest {
+    private static String[] MAPA_VACIO = {
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------"
+    };
 
-    private Tablero crearTablero() {
-        String[] mapa = {
-                "--------",
-                "--------",
-                "--------",
-                "--------",
-                "--------",
-                "--------",
-                "--------",
-                "--------"
-        };
+    private Tablero tablero;
 
-        return new Tablero(mapa, new ParserTablero());
+    @BeforeEach
+    public void setUp() {
+        this.tablero = new Tablero(MAPA_VACIO, new ParserTablero());
     }
 
     @Test
-    void tableroNoPuedeDaniarUnaPosicionInexistente() {
-        Tablero tablero = crearTablero();
-        Posicion posicion = new Posicion(0, 8);
+    public void buscarUnaPosicionInexistenteDevuelveCasillaInexistente() {
+        Casilla casilla = tablero.buscarCasilla(new Posicion(0, 8));
 
-        assertThrows(
-                AccionInvalidaException.class,
-                () -> tablero.daniarEn(posicion, 2)
-        );
+        assertSame(CasillaInexistente.INSTANCIA, casilla);
     }
 
     @Test
-    void tableroNoPuedeColocarUnaUnidadEnUnaPosicionInexistente() {
-        Tablero tablero = crearTablero();
+    public void tableroNoPuedeColocarUnaUnidadEnUnaPosicionInexistente() {
+        Vek vek = new VekFactory().crearSaltador();
         Posicion posicion = new Posicion(-1, 0);
 
         assertThrows(
                 AccionInvalidaException.class,
-                () -> tablero.colocarUnidad(null, posicion)
-        );
+                () -> tablero.colocarUnidad(vek, posicion));
     }
 
     @Test
-    void empujarHaciaUnaCasillaInexistenteNoMueveLaUnidad() {
-        Tablero tablero = crearTablero();
+    public void empujarHaciaUnaCasillaInexistenteNoMueveLaUnidad() {
         Vek vek = new VekFactory().crearSaltador();
         Posicion origen = new Posicion(0, 7);
         tablero.colocarUnidad(vek, origen);
 
-        assertDoesNotThrow(() -> tablero.empujar(origen, Direccion.ESTE));
-        assertEquals(origen, vek.posicion());
+        Casilla casillaOrigen = tablero.buscarCasilla(origen);
+        Casilla destino = tablero.vecinaEn(casillaOrigen, Direccion.ESTE);
+
+        assertDoesNotThrow(() -> casillaOrigen.empujarHacia(destino));
+        assertEquals(origen, vek.posicionEn(tablero));
     }
 }

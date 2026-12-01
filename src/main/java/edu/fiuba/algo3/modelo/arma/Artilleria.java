@@ -1,31 +1,35 @@
 package edu.fiuba.algo3.modelo.arma;
 
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 
 public class Artilleria implements Arma {
+    private int danio;
+    private int distanciaMinima;
 
-    private int danio = 1;
-    private int distanciaMinima = 2;
+    public Artilleria() {
+        this.danio = 1;
+        this.distanciaMinima = 2;
+    }
 
     @Override
-    public void atacar(Tablero tablero, Posicion origen, Posicion objetivo) {
-        if (!esObjetivoValido(origen, objetivo)) {
+    public void atacar(Tablero tablero, Casilla origen, Casilla objetivo) {
+        if (!this.esObjetivoValido(tablero, origen, objetivo)) {
             throw new AtaqueInvalidoException("Objetivo invalido para artilleria");
         }
 
-        tablero.daniarEn(objetivo, danio);
+        objetivo.recibirImpacto(danio);
 
         for (Direccion direccion : Direccion.values()) {
-            Posicion vecina = objetivo.desplazar(direccion);
-            tablero.empujar(vecina, direccion);
+            Casilla vecina = tablero.vecinaEn(objetivo, direccion);
+            Casilla destinoEmpuje = tablero.vecinaEn(vecina, direccion);
+            vecina.empujarHacia(destinoEmpuje);
         }
     }
 
-    private boolean esObjetivoValido(Posicion origen, Posicion objetivo) {
-        return origen.estaAlineadaCon(objetivo)
-                && origen.distanciaA(objetivo) >= distanciaMinima;
+    private boolean esObjetivoValido(Tablero tablero, Casilla origen, Casilla objetivo) {
+        return tablero.estanAlineadas(origen, objetivo) && tablero.estaADistanciaMinima(origen, objetivo, distanciaMinima);
     }
 }

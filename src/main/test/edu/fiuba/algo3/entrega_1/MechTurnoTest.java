@@ -18,7 +18,6 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VekFactory;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 
-
 public class MechTurnoTest {
 
     private static final Posicion INICIAL = new Posicion(2, 2);
@@ -54,7 +53,7 @@ public class MechTurnoTest {
         assertThrows(MovimientoInvalidoException.class,
                 () -> mech.mover(destinoFinal, tablero, controlador));
 
-        assertEquals(intermedio, mech.posicion());
+        assertEquals(intermedio, mech.posicionEn(tablero));
     }
 
     @Test
@@ -75,7 +74,7 @@ public class MechTurnoTest {
         mech.mover(destino, tablero, controlador);
         mech.deshacerMovimiento(tablero);
 
-        assertEquals(INICIAL, mech.posicion());
+        assertEquals(INICIAL, mech.posicionEn(tablero));
     }
 
     @Test
@@ -88,7 +87,7 @@ public class MechTurnoTest {
         assertThrows(AccionInvalidaException.class,
                 () -> mech.deshacerMovimiento(tablero));
 
-        assertEquals(destino, mech.posicion());
+        assertEquals(destino, mech.posicionEn(tablero));
     }
 
     @Test
@@ -101,11 +100,11 @@ public class MechTurnoTest {
         assertThrows(AccionInvalidaException.class,
                 () -> mech.deshacerMovimiento(tablero));
 
-        assertEquals(INICIAL, mech.posicion());
+        assertEquals(INICIAL, mech.posicionEn(tablero));
     }
 
     @Test
-    public void test06DespuesDeDeshacerElMovimientoElMechPuedeVolveAMoverse() {
+    public void test06DespuesDeDeshacerElMovimientoElMechPuedeVolverAMoverse() {
         Posicion destino = new Posicion(2, 4);
         Posicion nuevoDestino = new Posicion(2, 3);
 
@@ -113,6 +112,6 @@ public class MechTurnoTest {
         mech.deshacerMovimiento(tablero);
 
         mech.mover(nuevoDestino, tablero, controlador);
-        assertEquals(nuevoDestino, mech.posicion());
+        assertEquals(nuevoDestino, mech.posicionEn(tablero));
     }
 }

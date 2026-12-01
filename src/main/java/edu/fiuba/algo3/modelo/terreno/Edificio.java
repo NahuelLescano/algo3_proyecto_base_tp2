@@ -3,36 +3,25 @@ package edu.fiuba.algo3.modelo.terreno;
 import java.util.ArrayList;
 import java.util.List;
 
-import edu.fiuba.algo3.modelo.casilla.Destino;
+import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.estructura.Daniable;
 import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
-import edu.fiuba.algo3.modelo.excepciones.CasillaOcupadaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.arma.Disparo;
 
-public class Edificio implements Terreno, Daniable {
+public class Edificio extends Obstaculo implements Daniable {
+    private static final char SIMBOLO = 'E';
+
     private int vida;
-    private List<ObservadorEdificio> observadores = new ArrayList<>();
+    private List<ObservadorEdificio> observadores;
 
     public Edificio(int vida) {
         this.vida = vida;
+        this.observadores = new ArrayList<>();
     }
 
-    public void agregarObservador(ObservadorEdificio observador) {
-        this.observadores.add(observador);
-    }
-
-    public void recibir(Unidad unidad, Destino casilla) {
-        throw new CasillaOcupadaException("Casilla ocupada por terreno no transitable");
-    }
-
-    public void afectarMovimiento(Unidad unidad) {
-
-    }
-
+    @Override
     public Terreno recibirImpacto(int danio) {
         this.recibirDanio(danio);
         if (this.vida <= 0) {
@@ -41,9 +30,14 @@ public class Edificio implements Terreno, Daniable {
         return this;
     }
 
-    public void recibirEmpuje(Unidad empujada, Destino destino) {
-        empujada.recibirDanio(1);
-        this.recibirDanio(1);
+    @Override
+    public char obtenerSimbolo() {
+        return SIMBOLO;
+    }
+
+    @Override
+    public void avanzarDisparoEnLinea(Casilla actual, Direccion direccion, Tablero tablero, Disparo disparo) {
+        disparo.impactarEn(actual);
     }
 
     @Override
@@ -55,25 +49,12 @@ public class Edificio implements Terreno, Daniable {
     }
 
     @Override
-    public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
-        tablero.daniarEn(actual, disparo.danio());
-        tablero.empujar(actual, direccion);
-        return null;
-    }
-
-    @Override
-    public char obtenerSimbolo() {
-        return 'E';
-    }
-
-    @Override
-    public boolean bloqueaMovimiento() {
+    public boolean esEdificio() {
         return true;
     }
 
     @Override
-    public boolean esHostilParaTerrestre() {
-        return false;
+    public void registrarObservador(ObservadorEdificio observador) {
+        this.observadores.add(observador);
     }
-
 }

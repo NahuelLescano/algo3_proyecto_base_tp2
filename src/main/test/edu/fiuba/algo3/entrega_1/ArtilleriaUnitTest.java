@@ -1,87 +1,96 @@
 package edu.fiuba.algo3.entrega_1;
 
-import edu.fiuba.algo3.modelo.arma.Artilleria;
-import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
-import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import edu.fiuba.algo3.modelo.arma.Artilleria;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public class ArtilleriaUnitTest {
 
     @Test
-    void artilleriaDaniaLaPosicionObjetivo() {
-        // Arrange
+    public void artilleriaDaniaLaCasillaObjetivo() {
         Tablero tableroMock = mock(Tablero.class);
-        Artilleria artilleria = new Artilleria();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
+        Casilla vecina = mock(Casilla.class);
 
-        Posicion origen = new Posicion(3, 0);
-        Posicion objetivo = new Posicion(3, 3);
+        when(tableroMock.estanAlineadas(origen, objetivo)).thenReturn(true);
+        when(tableroMock.estaADistanciaMinima(origen, objetivo, 2)).thenReturn(true);
+        when(tableroMock.vecinaEn(any(), any())).thenReturn(vecina);
 
-        // Act
-        artilleria.atacar(tableroMock, origen, objetivo);
+        new Artilleria().atacar(tableroMock, origen, objetivo);
 
-        // Assert
-        verify(tableroMock).daniarEn(objetivo, 1);
+        verify(objetivo).recibirImpacto(1);
     }
-    
+
     @Test
-    void artilleriaEmpujaLasCuatroPosicionesAdyacentes() {
-        // Arrange
+    public void artilleriaEmpujaLasCuatroCasillasAdyacentes() {
         Tablero tableroMock = mock(Tablero.class);
-        Artilleria artilleria = new Artilleria();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
 
-        Posicion origen = new Posicion(3, 0);
-        Posicion objetivo = new Posicion(3, 3);
+        when(tableroMock.estanAlineadas(origen, objetivo)).thenReturn(true);
+        when(tableroMock.estaADistanciaMinima(origen, objetivo, 2)).thenReturn(true);
 
-        // Act
-        artilleria.atacar(tableroMock, origen, objetivo);
+        Map<Direccion, Casilla> vecinas = new EnumMap<>(Direccion.class);
+        Map<Direccion, Casilla> destinos = new EnumMap<>(Direccion.class);
+        for (Direccion dir : Direccion.values()) {
+            Casilla vecina = mock(Casilla.class);
+            Casilla destino = mock(Casilla.class);
+            vecinas.put(dir, vecina);
+            destinos.put(dir, destino);
+            when(tableroMock.vecinaEn(objetivo, dir)).thenReturn(vecina);
+            when(tableroMock.vecinaEn(vecina, dir)).thenReturn(destino);
+        }
 
-        // Assert
-        for (Direccion direccion : Direccion.values()) {
-            Posicion vecina = objetivo.desplazar(direccion);
+        new Artilleria().atacar(tableroMock, origen, objetivo);
 
-            verify(tableroMock).empujar(vecina, direccion);
+        for (Direccion dir : Direccion.values()) {
+            verify(vecinas.get(dir)).empujarHacia(destinos.get(dir));
         }
     }
-    
+
     @Test
-    void artilleriaNoPuedeAtacarUnObjetivoDemasiadoCercano() {
-        // Arrange
+    public void artilleriaNoPuedeAtacarUnObjetivoDemasiadoCercano() {
         Tablero tableroMock = mock(Tablero.class);
-        Artilleria artilleria = new Artilleria();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
 
-        Posicion origen = new Posicion(3, 0);
-        Posicion objetivo = new Posicion(3, 1);
+        when(tableroMock.estanAlineadas(origen, objetivo)).thenReturn(true);
+        when(tableroMock.estaADistanciaMinima(origen, objetivo, 2)).thenReturn(false);
 
-        // Act + Assert
         assertThrows(
-            AtaqueInvalidoException.class,
-            () -> artilleria.atacar(tableroMock, origen, objetivo)
-        );
+                AtaqueInvalidoException.class,
+                () -> new Artilleria().atacar(tableroMock, origen, objetivo));
 
-        verifyNoInteractions(tableroMock);
+        verifyNoInteractions(objetivo);
     }
-    
+
     @Test
-    void artilleriaNoPuedeAtacarEnDiagonal() {
-        // Arrange
+    public void artilleriaNoPuedeAtacarEnDiagonal() {
         Tablero tableroMock = mock(Tablero.class);
-        Artilleria artilleria = new Artilleria();
+        Casilla origen = mock(Casilla.class);
+        Casilla objetivo = mock(Casilla.class);
 
-        Posicion origen = new Posicion(2, 2);
-        Posicion objetivo = new Posicion(4, 3);
+        when(tableroMock.estanAlineadas(origen, objetivo)).thenReturn(false);
 
-        // Act + Assert
         assertThrows(
-            AtaqueInvalidoException.class,
-            () -> artilleria.atacar(tableroMock, origen, objetivo)
-        );
+                AtaqueInvalidoException.class,
+                () -> new Artilleria().atacar(tableroMock, origen, objetivo));
 
-        verifyNoInteractions(tableroMock);
+        verifyNoInteractions(objetivo);
     }
 }

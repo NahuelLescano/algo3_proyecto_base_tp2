@@ -1,5 +1,11 @@
 package edu.fiuba.algo3.entrega_1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.ParserTablero;
@@ -10,13 +16,6 @@ import edu.fiuba.algo3.modelo.unidad.MechFactory;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VekFactory;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 
 public class MovimientoTest {
     private static final String[] MAPA_VACIO = {
@@ -50,13 +49,13 @@ public class MovimientoTest {
         tablero.colocarUnidad(mech, posicionInicial);
 
         mech.mover(destino1, tablero, controlador);
-        assertEquals(destino1, mech.posicion());
+        assertEquals(destino1, mech.posicionEn(tablero));
 
         assertThrows(MovimientoInvalidoException.class,
                 () -> mech.mover(destino2, tablero, controlador),
                 "Un segundo movimiento en el mismo turno no debería permitirse");
 
-        assertEquals(destino1, mech.posicion());
+        assertEquals(destino1, mech.posicionEn(tablero));
     }
 
     @Test

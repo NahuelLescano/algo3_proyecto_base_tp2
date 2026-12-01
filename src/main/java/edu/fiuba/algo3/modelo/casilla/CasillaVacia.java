@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.unidad.Vek;
@@ -27,12 +26,6 @@ public class CasillaVacia implements EstadoCasilla {
         casilla.impactarTerreno(destino);
     }
 
-    @Override
-    public Posicion avanzarDisparoEnLinea(CasillaDelTablero casilla, Posicion actual, Direccion direccion,
-            Tablero tablero, Disparo disparo) {
-        return casilla.getTerreno().avanzarDisparoEnLinea(actual, direccion, tablero, disparo);
-    }
-
     public void recibirEmergencia(Vek vek, CasillaDelTablero casilla) {
         casilla.ocupar(vek);
     }
@@ -40,5 +33,16 @@ public class CasillaVacia implements EstadoCasilla {
     @Override
     public Optional<Unidad> obtenerUnidad() {
         return Optional.empty();
+    }
+
+    @Override
+    public void avanzarDisparoEnLinea(CasillaDelTablero casilla, Direccion direccion, Tablero tablero,
+            Disparo disparo) {
+        casilla.avanzarDisparoSobreTerreno(direccion, tablero, disparo);
+    }
+
+    @Override
+    public boolean tieneMechVivo() {
+        return false;
     }
 }

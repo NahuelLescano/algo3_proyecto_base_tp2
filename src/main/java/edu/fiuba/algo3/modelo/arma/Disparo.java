@@ -1,14 +1,15 @@
 package edu.fiuba.algo3.modelo.arma;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.unidad.*;
+import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.unidad.efecto.Efecto;
 
 public class Disparo {
-    private final int danio;
-    private final Efecto efecto;
+    private int danio;
+    private Efecto efecto;
 
     public Disparo(int danio, Efecto efecto) {
         this.danio = danio;
@@ -20,9 +21,16 @@ public class Disparo {
         efecto.aplicarEfecto(unidad);     
     }
 
-    public int danio() { return danio; }
+    // TODO: es necesario?
+    // public int danio() {
+    //     return danio;
+    // }
 
-    public void resolverPostImpacto(Tablero tablero, Posicion posicion, Direccion direccion) {
-        efecto.postImpacto(tablero, posicion, direccion);
+    public void impactarEn(Casilla casilla) {
+        casilla.recibirImpacto(this.danio);
+    }
+
+    public void resolverPostImpacto(Casilla casilla, Direccion direccion, Tablero tablero) {
+        efecto.postImpacto(casilla, direccion, tablero);
     }
 }

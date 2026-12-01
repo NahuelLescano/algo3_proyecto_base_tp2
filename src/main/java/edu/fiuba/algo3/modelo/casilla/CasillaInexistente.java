@@ -1,62 +1,53 @@
 package edu.fiuba.algo3.modelo.casilla;
 
-import java.util.Optional;
-
 import edu.fiuba.algo3.modelo.arma.Disparo;
+import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
+import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 
 public class CasillaInexistente implements Casilla {
-    public static CasillaInexistente INSTANCIA = new CasillaInexistente();
+    public static final CasillaInexistente INSTANCIA = new CasillaInexistente();
 
-    public Posicion getPosicion() {
-        return new Posicion(-1, -1);
-    }
-
-    public void ocupar(Unidad unidad) {
-        unidad.noPudeMoverme();
-    }
-
-    public void recibirEmpuje(Unidad empujada) {
-
-    }
-
-    public void empujarHacia(Casilla destino) {
-
-    }
-
-    public void recibirImpacto(int danio) {
-
-    }
-
-    public void desocupar() {
-
-    }
-
+    @Override
     public void alojar(Unidad unidad) {
-
-    }
-
-    public Terreno getTerreno() {
-        return null;
+        throw new AccionInvalidaException("Casilla fuera del tablero");
     }
 
     @Override
-    public Posicion avanzarDisparoEnLinea(Posicion actual, Direccion direccion, Tablero tablero, Disparo disparo) {
-        return null;
+    public void ocupar(Unidad unidad) {
+        throw new AccionInvalidaException("Casilla fuera del tablero");
+    }
+
+    @Override
+    public void desocupar() {
+    }
+
+    @Override
+    public void recibirEmpuje(Unidad empujada) {
+    }
+
+    @Override
+    public void empujarHacia(Casilla destino) {
+    }
+
+    @Override
+    public void recibirImpacto(int danio) {
+        throw new AccionInvalidaException("Casilla fuera del tablero");
+    }
+
+    @Override
+    public void avanzarDisparoEnLinea(Direccion direccion, Tablero tablero, Disparo disparo) {
+    }
+
+    @Override
+    public void registrarObservador(ObservadorEdificio observador) {
     }
 
     @Override
     public boolean estaOcupada() {
         return false;
-    }
-
-    @Override
-    public Optional<Unidad> getUnidad() {
-        return Optional.empty();
     }
 
     @Override
@@ -66,6 +57,21 @@ public class CasillaInexistente implements Casilla {
 
     @Override
     public boolean esHostilParaTerrestre() {
+        return false;
+    }
+
+    @Override
+    public Casilla primerObjetivoEnLinea(Direccion direccion, Tablero tablero) {
+        return this;
+    }
+
+    @Override
+    public boolean esEdificio() {
+        return false;
+    }
+
+    @Override
+    public boolean tieneMechVivo() {
         return false;
     }
 }

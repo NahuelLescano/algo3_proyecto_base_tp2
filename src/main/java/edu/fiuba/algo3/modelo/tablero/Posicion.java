@@ -2,7 +2,7 @@ package edu.fiuba.algo3.modelo.tablero;
 
 import java.util.Objects;
 
-public class Posicion {
+public class Posicion implements Comparable<Posicion> {
     private int columna;
     private int fila;
 
@@ -11,29 +11,13 @@ public class Posicion {
         this.columna = columna;
     }
 
-    // TODO: realizar la operacion en direccion
     public Posicion desplazar(Direccion direccion) {
-        return new Posicion(
-                fila + direccion.getDesplazamientoEnFila(),
-                columna + direccion.getDesplazamientoEnColumna());
+        return new Posicion(direccion.calcularDesplazamientoFila(this.fila),
+                direccion.calcularDesplazamientoColumna(this.columna));
     }
 
     public Direccion direccionHacia(Posicion objetivo) {
-
-        int dFila = objetivo.getFila() - this.fila;
-        int dColumna = objetivo.getColumna() - this.columna;
-
-        // TODO: este if es muy raro, podria encapusarle en otro lado
-        if (dFila == 0 && dColumna > 0)
-            return Direccion.ESTE;
-        if (dFila == 0 && dColumna < 0)
-            return Direccion.OESTE;
-        if (dColumna == 0 && dFila < 0)
-            return Direccion.NORTE;
-        if (dColumna == 0 && dFila > 0)
-            return Direccion.SUR;
-
-        throw new IllegalArgumentException("Las posiciones no están alineadas");
+        return Direccion.segun(objetivo.fila - this.fila, objetivo.columna - this.columna);
     }
 
     public boolean esAdyacenteA(Posicion otra) {
@@ -69,12 +53,10 @@ public class Posicion {
         return Objects.hash(this.fila, this.columna);
     }
 
-    // TODO: quitar estos gets
-    public int getFila() {
-        return fila;
-    }
-
-    public int getColumna() {
-        return columna;
+    @Override
+    public int compareTo(Posicion otraPosicion) {
+        int porFila = Integer.compare(this.fila, otraPosicion.fila);
+        if (porFila != 0) return porFila;
+        return Integer.compare(this.columna, otraPosicion.columna);
     }
 }

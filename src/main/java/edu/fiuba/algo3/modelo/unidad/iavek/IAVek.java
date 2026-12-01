@@ -1,7 +1,6 @@
 package edu.fiuba.algo3.modelo.unidad.iavek;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -26,14 +25,13 @@ public class IAVek {
                 return decision;
             }
         }
-        return DecisionVek.sinAtaque(vek.posicion());
+        return DecisionVek.sinAtaque(vek.posicionEn(tablero));
     }
 
-    static public List<Posicion> candidatas(Vek vek, Tablero tablero) {
+    public static List<Posicion> candidatas(Vek vek, Tablero tablero) {
         List<Posicion> candidatas = new ArrayList<>(vek.casillasAlcanzables(tablero));
-        candidatas.add(vek.posicion());
-        candidatas.sort(Comparator.comparingInt(Posicion::getFila)
-                .thenComparingInt(Posicion::getColumna));
+        candidatas.add(vek.posicionEn(tablero));
+        candidatas.sort(null);
         return candidatas;
     }
 }

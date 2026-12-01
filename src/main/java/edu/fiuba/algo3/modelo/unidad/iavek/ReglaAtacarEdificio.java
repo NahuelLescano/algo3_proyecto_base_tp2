@@ -1,11 +1,9 @@
 package edu.fiuba.algo3.modelo.unidad.iavek;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
-import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
 public class ReglaAtacarEdificio implements ReglaDeComportamiento {
@@ -13,21 +11,17 @@ public class ReglaAtacarEdificio implements ReglaDeComportamiento {
     @Override
     public DecisionVek ejecutar(Vek vek, Tablero tablero) {
         for (Posicion destino : IAVek.candidatas(vek, tablero)) {
-            for (Direccion direccion : Direccion.values()) {
-                Posicion objetivo = destino.desplazar(direccion);
-                Casilla casilla = tablero.buscarCasilla(objetivo);
+            Casilla casillaDestino = tablero.buscarCasilla(destino);
 
-                if (casilla == CasillaInexistente.INSTANCIA) {
-                    continue;
-                }
-                if (!(casilla.getTerreno() instanceof Edificio)) {
-                    continue;
-                }
-                if (vek.puedeAtacarA(destino, objetivo, tablero)) {
+            for (Direccion direccion : Direccion.values()) {
+                Casilla objetivo = tablero.vecinaEn(casillaDestino, direccion)
+                        .primerObjetivoEnLinea(direccion, tablero);
+                if (objetivo.esEdificio() && vek.puedeAtacarA(casillaDestino, objetivo, tablero)) {
                     return new DecisionVek(destino, direccion);
                 }
             }
         }
+
         return null;
     }
 }

@@ -1,7 +1,8 @@
 package edu.fiuba.algo3.modelo.unidad;
 
 import edu.fiuba.algo3.modelo.arma.vek.AtaqueVek;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public class Vek extends Unidad {
@@ -12,12 +13,18 @@ public class Vek extends Unidad {
         this.ataque = ataque;
     }
 
-    public void ejecutarAtaque(Tablero tablero, Posicion origen, Posicion objetivo) {
-        this.ataque.atacar(tablero, origen, objetivo);
+    public boolean puedeAtacarA(Casilla origen, Casilla objetivo, Tablero tablero) {
+        return this.ataque.puedeAtacarA(origen, objetivo, tablero);
     }
 
-    public boolean puedeAtacarA(Posicion origen, Posicion objetivo, Tablero tablero) {
-        return this.ataque.puedeAtacarA(origen, objetivo, tablero);
+    public Casilla casillaAdyacenteEn(Direccion direccion, Tablero tablero) {
+        return tablero.vecinaEn(obtenerCasillaActual(), direccion);
+    }
+
+    public void ejecutarAtaque(Tablero tablero, Direccion direccion) {
+        Casilla origen = obtenerCasillaActual();
+        Casilla objetivo = tablero.vecinaEn(origen, direccion);
+        this.ataque.atacar(tablero, origen, objetivo);
     }
 
     @Override
