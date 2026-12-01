@@ -5,7 +5,9 @@ import java.util.List;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
+import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 import edu.fiuba.algo3.modelo.unidad.estado.*;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
@@ -114,6 +116,12 @@ public abstract class Unidad {
         return true;
     }
     public abstract void dibujarEn(RenderizadorCasilla renderizador);
+
+    public abstract void alSerClickeada(Casilla casilla, ManejadorClickCasilla manejador);
+
+    public List<Casilla> calcularCasillasAlcanzables(Tablero tablero, int rango) {
+        return this.desplazamiento.casillasAlcanzables(tablero, this.posicion(), rango);
+    }
 
     public int obtenerVida() {
         return this.vidaActual;

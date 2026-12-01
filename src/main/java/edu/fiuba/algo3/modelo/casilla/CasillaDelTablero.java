@@ -79,6 +79,11 @@ public class CasillaDelTablero implements Casilla {
     }
 
     @Override
+    public void alSerClickeada(ManejadorClickCasilla manejador) {
+        estado.alSerClickeada(this, manejador);
+    }
+
+    @Override
     public void agregarSiEsSueloLibreA(List<Casilla> casillas) {
         estado.agregarSiEsSueloLibreA(this, casillas);
     }
@@ -95,5 +100,21 @@ public class CasillaDelTablero implements Casilla {
     @Override
     public void agregarSiEsEdificioA(List<Posicion> posiciones) {
         terreno.agregarSiEsEdificio(posicion, posiciones);
+    }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion) {
+        return estado.siguienteEnTrayectoria(this, actual, direccion);
+    }
+    @Override
+    public void agregarSiEsTransitableTerrestreA(List<Casilla> casillas) {
+        estado.agregarSiEsTransitableTerrestreA(this, casillas);
+    }
+
+    @Override
+    public void agregarSiExisteA(List<Casilla> casillas) {
+        if (!casillas.contains(this)) {
+            casillas.add(this);
+        }
     }
 }

@@ -5,6 +5,8 @@ import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
+import java.util.List;
+
 public class Disponible implements EstadoTurnoMech {
 
     @Override
@@ -24,6 +26,15 @@ public class Disponible implements EstadoTurnoMech {
     @Override
     public void deshacerMovimiento(Mech mech, Tablero tablero) {
         throw new AccionInvalidaException("El Mech aún no se ha movido en este turno.");
+    }
+    @Override
+    public List<Casilla> obtenerCasillasAlcanzables(Mech mech, Tablero tablero) {
+        return mech.calcularCasillasAlcanzables(tablero);
+    }
+
+    @Override
+    public List<Casilla> obtenerObjetivosValidos(Mech mech, Tablero tablero) {
+        return mech.calcularObjetivosValidos(tablero);
     }
 
 }

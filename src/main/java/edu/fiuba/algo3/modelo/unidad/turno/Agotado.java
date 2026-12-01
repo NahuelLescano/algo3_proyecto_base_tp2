@@ -7,6 +7,9 @@ import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
+import java.util.Collections;
+import java.util.List;
+
 public class Agotado implements EstadoTurnoMech {
 
     @Override
@@ -22,6 +25,15 @@ public class Agotado implements EstadoTurnoMech {
     @Override
     public void deshacerMovimiento(Mech mech, Tablero tablero) {
         throw new AccionInvalidaException("No se puede deshacer el movimiento después de haber atacado.");
+    }
+    @Override
+    public List<Casilla> obtenerCasillasAlcanzables(Mech mech, Tablero tablero) {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public List<Casilla> obtenerObjetivosValidos(Mech mech, Tablero tablero) {
+        return Collections.emptyList();
     }
 
 }

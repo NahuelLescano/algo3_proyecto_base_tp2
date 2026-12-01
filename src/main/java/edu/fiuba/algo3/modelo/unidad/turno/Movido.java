@@ -5,6 +5,9 @@ import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 
+import java.util.Collections;
+import java.util.List;
+
 public class Movido implements EstadoTurnoMech {
     private final MementoMech memento;
 
@@ -28,5 +31,14 @@ public class Movido implements EstadoTurnoMech {
     public void deshacerMovimiento(Mech mech, Tablero tablero) {
         mech.restaurarDesdeMemento(memento, tablero);
         mech.cambiarEstadoTurno(new Disponible());
+    }
+    @Override
+    public List<Casilla> obtenerCasillasAlcanzables(Mech mech, Tablero tablero) {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public List<Casilla> obtenerObjetivosValidos(Mech mech, Tablero tablero) {
+        return mech.calcularObjetivosValidos(tablero);
     }
 }

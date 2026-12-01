@@ -1,7 +1,10 @@
 package edu.fiuba.algo3.modelo.partida;
 
 public class FaseResolucion implements FaseDeTurno {
-
+    @Override
+    public String obtenerNombre(){
+        return "Fase Resolucion";
+    }
     @Override
     public void ejecutar(Juego juego) {
         // Los ataques se ejecutan en el orden anunciado.

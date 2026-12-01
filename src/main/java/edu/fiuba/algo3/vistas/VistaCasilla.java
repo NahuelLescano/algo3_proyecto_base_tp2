@@ -138,6 +138,21 @@ public class VistaCasilla extends StackPane implements RenderizadorCasilla {
         StackPane.setAlignment(badgeAcido, Pos.TOP_LEFT);
         getChildren().add(badgeAcido);
     }
+    public void marcarAtaqueAnunciado(int numeroOrden) {
+        Label alerta = new Label("⚔ #" + numeroOrden);
+        alerta.setStyle("-fx-background-color: #D32F2F; -fx-text-fill: white; "
+                + "-fx-font-weight: bold; -fx-font-size: 10px; -fx-padding: 1 3;");
+        StackPane.setAlignment(alerta, Pos.TOP_RIGHT);
+        getChildren().add(alerta);
+    }
+
+    public void marcarPuntoEmergencia() {
+        Label spawn = new Label("⚠ VEK");
+        spawn.setStyle("-fx-background-color: #6A1B9A; -fx-text-fill: white; "
+                + "-fx-font-weight: bold; -fx-font-size: 10px; -fx-padding: 1 3;");
+        StackPane.setAlignment(spawn, Pos.BOTTOM_LEFT);
+        getChildren().add(spawn);
+    }
 
     public void resaltar(Color colorBorde) {
         bordeOverlay.setStroke(colorBorde);

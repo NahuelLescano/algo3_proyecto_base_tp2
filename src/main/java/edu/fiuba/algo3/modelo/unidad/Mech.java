@@ -7,7 +7,6 @@ import edu.fiuba.algo3.modelo.arma.Arma;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 import edu.fiuba.algo3.modelo.unidad.estado.Sumergido;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 import edu.fiuba.algo3.modelo.unidad.turno.Disponible;
@@ -15,11 +14,13 @@ import edu.fiuba.algo3.modelo.unidad.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
 import edu.fiuba.algo3.modelo.unidad.avisos.*;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
 
 public class Mech extends Unidad {
     private Arma arma;
     private EstadoTurnoMech estadoTurno;
     private List<Avisos> avisos = new ArrayList<>();
+    private static final int RANGO_MOVIMIENTO = 3;
 
     public Mech(int vida, Arma arma, Desplazamiento desplazamiento) {
         super(vida);
@@ -90,4 +91,26 @@ public class Mech extends Unidad {
     public void dibujarEn(RenderizadorCasilla renderizador) {
         arma.dibujarMech(renderizador, this);
     }
+
+    public List<Casilla> obtenerCasillasAlcanzables(Tablero tablero) {
+        return this.estadoTurno.obtenerCasillasAlcanzables(this, tablero);
+    }
+
+    public List<Casilla> obtenerObjetivosValidos(Tablero tablero) {
+        return this.estadoTurno.obtenerObjetivosValidos(this, tablero);
+    }
+
+    public List<Casilla> calcularCasillasAlcanzables(Tablero tablero) {
+        return super.calcularCasillasAlcanzables(tablero, RANGO_MOVIMIENTO);
+    }
+
+    public List<Casilla> calcularObjetivosValidos(Tablero tablero) {
+        return this.arma.objetivosValidos(tablero, this.posicion());
+    }
+
+    @Override
+    public void alSerClickeada(Casilla casilla, ManejadorClickCasilla manejador) {
+        manejador.clickEnMech(this, casilla);
+    }
+
 }

@@ -25,5 +25,9 @@ public interface Casilla extends Destino {
     void dibujarEn(RenderizadorCasilla renderizador);
     void recibirEmergencia(Vek vek, List<Vek> enJuego);
     void agregarSiEsEdificioA(List<Posicion> posiciones);
+    void alSerClickeada(ManejadorClickCasilla manejador);
+    Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion);
+    void agregarSiEsTransitableTerrestreA(List<Casilla> casillas);
+    void agregarSiExisteA(List<Casilla> casillas);
 
 }

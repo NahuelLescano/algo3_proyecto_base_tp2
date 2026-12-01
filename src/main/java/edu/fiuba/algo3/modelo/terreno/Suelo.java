@@ -44,6 +44,17 @@ public class Suelo implements Terreno {
     public void agregarSiEsSueloLibre(Casilla casilla, List<Casilla> casillas) {
         casillas.add(casilla);
     }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion) {
+        return actual.desplazar(direccion);
+    }
+    @Override
+    public void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas) {
+        if (!casillas.contains(casilla)) {
+            casillas.add(casilla);
+        }
+    }
 }
 
 

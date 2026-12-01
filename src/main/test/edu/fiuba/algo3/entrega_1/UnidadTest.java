@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.entrega_1;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +22,9 @@ class UnidadTest {
 
         @Override
         public void dibujarEn(RenderizadorCasilla renderizador) {
+        }
+        @Override
+        public void alSerClickeada(Casilla casilla, ManejadorClickCasilla manejador){
 
         }
 

@@ -3,6 +3,7 @@ package edu.fiuba.algo3.modelo.unidad.turno;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.vistas.PanelAcciones;
 
 import java.util.Stack;
 
@@ -39,4 +40,12 @@ public class ControladorDeshacer {
         mechMovido = null;
         yaSeDeshizoEnTurno = false;
     }
+    public void actualizarVista(PanelAcciones panel) {
+        if (yaSeDeshizoEnTurno || mechMovido == null || historial.isEmpty()) {
+            panel.deshabilitarDeshacer();
+        } else {
+            panel.habilitarDeshacer();
+        }
+    }
+
 }

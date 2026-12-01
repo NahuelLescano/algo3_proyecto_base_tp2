@@ -5,6 +5,8 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
+import java.util.List;
+
 public class AtaqueAnunciado {
     private final Vek vek;
     private final Direccion direccion;
@@ -26,5 +28,13 @@ public class AtaqueAnunciado {
 
     public Posicion obtenerCasillaObjetivo(Tablero tablero) {
         return vek.posicion().desplazar(direccion);
+    }
+
+    public Posicion[] obtenerPosicionesAfectadas(Tablero tablero) {
+        if (vek.getVidaActual() <= 0) {
+            return new Posicion[0];
+        }
+        List<Posicion> afectadas = vek.obtenerPosicionesAfectadas(tablero, direccion);
+        return afectadas.toArray(new Posicion[0]);
     }
 }

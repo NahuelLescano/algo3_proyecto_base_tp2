@@ -9,6 +9,10 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.iavek.IAVek;
 
 public class FaseVek implements FaseDeTurno {
+    @Override
+    public String obtenerNombre(){
+        return "Fase Vek";
+    }
 
     @Override
     public void ejecutar(Juego juego) {

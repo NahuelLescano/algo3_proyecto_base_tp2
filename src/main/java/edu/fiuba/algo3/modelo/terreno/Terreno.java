@@ -22,5 +22,7 @@ public interface Terreno {
     default void agregarSiEsSueloLibre(Casilla casilla, List<Casilla> casillas) {}
     void dibujarEn(RenderizadorCasilla renderizador);
     default void agregarSiEsEdificio(Posicion posicion, List<Posicion> posiciones) {}
+    Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion);
+    void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas);
 
 }

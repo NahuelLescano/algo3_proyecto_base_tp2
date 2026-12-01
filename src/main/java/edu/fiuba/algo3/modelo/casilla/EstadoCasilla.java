@@ -22,6 +22,9 @@ public interface EstadoCasilla {
     void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas);
     void dibujarEn(RenderizadorCasilla renderizador);
     void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego);
+    void alSerClickeada(CasillaDelTablero casilla, ManejadorClickCasilla manejador);
+    Posicion siguienteEnTrayectoria(CasillaDelTablero casilla, Posicion actual, Direccion direccion);
+    void agregarSiEsTransitableTerrestreA(CasillaDelTablero casilla, List<Casilla> casillas);
 
 }
  

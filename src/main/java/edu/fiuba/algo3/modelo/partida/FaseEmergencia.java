@@ -1,6 +1,10 @@
 package edu.fiuba.algo3.modelo.partida;
 
 public class FaseEmergencia implements FaseDeTurno {
+    @Override
+    public String obtenerNombre() {
+        return "Fase Emergencia";
+    }
 
     @Override
     public void ejecutar(Juego juego) {
@@ -11,6 +15,7 @@ public class FaseEmergencia implements FaseDeTurno {
 
         juego.limpiarPuntosEmergencia();
         juego.avanzarTurno();
+        juego.generarPuntosEmergencia(2);
         juego.cambiarFase(new FaseVek());
     }
 }

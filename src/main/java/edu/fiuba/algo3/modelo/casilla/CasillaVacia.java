@@ -51,4 +51,17 @@ public class CasillaVacia implements EstadoCasilla {
         casilla.ocupar(vek);
         enJuego.add(vek);
     }
+    @Override
+    public void alSerClickeada(CasillaDelTablero casilla, ManejadorClickCasilla manejador) {
+        manejador.clickEnCasillaVacia(casilla);
+    }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(CasillaDelTablero casilla, Posicion actual, Direccion direccion) {
+        return casilla.getTerreno().siguienteEnTrayectoria(actual, direccion);
+    }
+    @Override
+    public void agregarSiEsTransitableTerrestreA(CasillaDelTablero casilla, List<Casilla> casillas) {
+        casilla.getTerreno().agregarSiEsTransitableTerrestre(casilla, casillas);
+    }
 }

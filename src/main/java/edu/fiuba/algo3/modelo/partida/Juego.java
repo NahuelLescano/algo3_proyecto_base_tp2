@@ -5,11 +5,14 @@ import java.util.List;
 import java.util.Random;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
 import edu.fiuba.algo3.modelo.estructura.RedElectrica;
 import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.modelo.unidad.VekFactory;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 
 public class Juego {
@@ -23,6 +26,7 @@ public class Juego {
     private List<PuntoEmergencia> puntosEmergencia;
     private ControladorDeshacer controladorDeshacer;
     private ContadorDeTurnos turnos;
+    private Random random;
 
     public Juego(Tablero tablero, RedElectrica redElectrica, List<Mech> mechs,
                  List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, Random random) {
@@ -38,11 +42,13 @@ public class Juego {
 
         this.estadoPartida = new EnCurso();
         this.faseActual = new FaseVek();
+        this.random = random;
 
         tablero.registrarObservadorEnEdificios(redElectrica);
         for (Mech mech : mechs) {
             tablero.colocarUnidad(mech, tablero.sueloLibreAlAzar(random));
         }
+
         condiciones.forEach(condicion -> condicion.vigilarPara(this));
     }
 
@@ -64,17 +70,43 @@ public class Juego {
         estadoPartida.finalizarFaseJugador(this);
     }
 
+    void finalizarFaseEnCurso() {
+        faseActual.finalizarFaseJugador(this);
+    }
+
+    public String getNombreFaseActual() {
+        return faseActual.obtenerNombre();
+    }
+    public void clickEnCasilla(Posicion posicion, ManejadorClickCasilla manejador) {
+        tablero.buscarCasilla(posicion).alSerClickeada(manejador);
+    }
+
+    // --- Acciones del jugador ---
+
+    public void moverMech(Mech mech, Posicion destino) {
+        estadoPartida.moverMech(faseActual, mech, destino, tablero, controladorDeshacer);
+    }
+
+    public void atacarConMech(Mech mech, Posicion objetivo) {
+        estadoPartida.atacarConMech(faseActual, mech, objetivo, tablero, controladorDeshacer);
+    }
+
+    public void deshacerMovimiento() {
+        estadoPartida.deshacerMovimiento(faseActual, tablero, controladorDeshacer);
+    }
+
     // --- Gestión de unidades ---
 
-    public void agregarVek(Vek vek) { 
-        veks.add(vek); 
+    public void agregarVek(Vek vek) {
+        veks.add(vek);
     }
-    
-    public List<Mech> getMechs() { 
-        return mechs; }
-    
-    public List<Vek> getVeks() { 
-        return veks; 
+
+    public List<Mech> getMechs() {
+        return mechs;
+    }
+
+    public List<Vek> getVeks() {
+        return veks;
     }
 
     public List<Vek> getVeksVivos() {
@@ -127,28 +159,23 @@ public class Juego {
 
     // --- Turnos ---
 
-    public int getTurnoActual() { 
-        return turnos.getActual(); 
+    public int getTurnoActual() {
+        return turnos.getActual();
     }
 
-    public int getTurnosTotales() { 
-        return turnos.getTotal(); 
+    public int getTurnosTotales() {
+        return turnos.getTotal();
     }
 
-    public void avanzarTurno() { 
-        turnos.avanzar(); 
+    public void avanzarTurno() {
+        turnos.avanzar();
     }
 
-    // --- Mechs: turno y ataques ---
+    // --- Mechs: turno ---
 
     public void reiniciarTurnosDeMechs() {
         mechs.forEach(Mech::reiniciarTurno);
     }
-
-    public void iniciarAtaque(Mech mech, Casilla objetivo) {
-        mech.iniciarAtaque(objetivo, tablero);
-    }
-
 
     // --- Acceso a componentes ---
 
@@ -163,5 +190,40 @@ public class Juego {
     public ControladorDeshacer getControladorDeshacer() {
         return controladorDeshacer;
     }
+    public List<Casilla> obtenerCasillasAlcanzables(Mech mech) {
+        return estadoPartida.obtenerCasillasAlcanzables(faseActual, mech, tablero);
+    }
 
+    public List<Casilla> obtenerObjetivosValidos(Mech mech) {
+        return estadoPartida.obtenerObjetivosValidos(faseActual, mech, tablero);
+    }
+
+    public void generarVeksIniciales(int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            Vek vek = crearVekAlAzar();
+            Posicion pos = tablero.sueloLibreAlAzar(random);
+            tablero.colocarUnidad(vek, pos);
+            agregarVek(vek);
+        }
+    }
+
+    private Vek crearVekAlAzar() {
+        VekFactory fabrica = new VekFactory();
+        int tipo = random.nextInt(3);
+        switch (tipo) {
+            case 0:
+                return fabrica.crearLuciernaga();
+            case 1:
+                return  fabrica.crearSaltador();
+            default:
+                return fabrica.crearAvispon();
+        }
+    }
+    public void generarPuntosEmergencia(int cantidad) {
+        for (int i = 0; i < cantidad; i++) {
+            Posicion pos = tablero.sueloLibreAlAzar(random);
+            Vek vek = crearVekAlAzar();
+            agregarPuntoEmergencia(new PuntoEmergencia(pos, vek));
+        }
+    }
 }

@@ -59,4 +59,18 @@ public class CasillaOcupada implements EstadoCasilla {
     public void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego) {
         unidad.recibirDanio(1);   
     }
+
+    @Override
+    public void alSerClickeada(CasillaDelTablero casilla, ManejadorClickCasilla manejador) {
+        unidad.alSerClickeada(casilla, manejador);
+    }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(CasillaDelTablero casilla, Posicion actual, Direccion direccion) {
+        return null;
+    }
+    @Override
+    public void agregarSiEsTransitableTerrestreA(CasillaDelTablero casilla, List<Casilla> casillas){
+
+    }
 }

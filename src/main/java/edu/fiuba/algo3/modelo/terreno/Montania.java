@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.terreno;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.Destino;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.CasillaOcupadaException;
@@ -9,6 +10,8 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
+
+import java.util.List;
 
 public class Montania implements Terreno {
 
@@ -41,5 +44,15 @@ public class Montania implements Terreno {
     public void dibujarEn(RenderizadorCasilla renderizador) {
         renderizador.dibujarMontana();
     }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion) {
+        return null;
+    }
+    @Override
+    public void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas) {
+        // No es transitable ni permite aterrizar
+    }
+
 
 }

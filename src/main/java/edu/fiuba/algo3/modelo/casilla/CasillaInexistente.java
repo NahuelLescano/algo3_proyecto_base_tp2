@@ -56,6 +56,11 @@ public class CasillaInexistente implements Casilla {
     public void agregarSiEsSueloLibreA(List<Casilla> casillas) {
     }
 
+    @Override
+    public void alSerClickeada(ManejadorClickCasilla manejador) {
+        // Fuera del tablero: no dispara acciones
+    }
+
 
     @Override
     public void dibujarEn(RenderizadorCasilla renderizador) {
@@ -67,6 +72,21 @@ public class CasillaInexistente implements Casilla {
 
     @Override
     public void agregarSiEsEdificioA(List<Posicion> posiciones) {
+    }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion) {
+        return null;
+    }
+
+    @Override
+    public void agregarSiEsTransitableTerrestreA(List<Casilla> casillas) {
+
+    }
+
+    @Override
+    public void agregarSiExisteA(List<Casilla> casillas) {
+
     }
     
 }

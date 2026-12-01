@@ -3,6 +3,7 @@ package edu.fiuba.algo3.modelo.terreno;
 import java.util.ArrayList;
 import java.util.List;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.Destino;
 import edu.fiuba.algo3.modelo.estructura.Daniable;
 import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
@@ -74,5 +75,15 @@ public class Edificio implements Terreno, Daniable {
     @Override
     public void agregarSiEsEdificio(Posicion posicion, List<Posicion> posiciones) {
         posiciones.add(posicion);
+    }
+
+    @Override
+    public Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion) {
+        return null;
+    }
+
+    @Override
+    public void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas) {
+        // No es transitable ni permite aterrizar
     }
 }
