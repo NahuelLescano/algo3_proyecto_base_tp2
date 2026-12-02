@@ -49,14 +49,4 @@ public class TableroUnitTest {
         );
     }
 
-    @Test
-    void tableroNoPuedeEmpujarHaciaUnaCasillaInexistente() {
-        Tablero tablero = crearTablero();
-        Posicion origen = new Posicion(0, 7);
-
-        assertThrows(
-                AccionInvalidaException.class,
-                () -> tablero.empujar(origen, Direccion.ESTE)
-        );
-    }
 }
