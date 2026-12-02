@@ -3,6 +3,7 @@ package edu.fiuba.algo3.vistas.estado;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.vistas.PanelAcciones;
 import edu.fiuba.algo3.vistas.VistaTablero;
 import javafx.scene.paint.Color;
 
@@ -18,12 +19,7 @@ public class MechSeleccionado implements EstadoSeleccion {
 
     @Override
     public void clickEnCasillaVacia(Casilla casilla) {
-        if (controlador.esObjetivoValido(mech, casilla)) {
-            controlador.ordenarAtaque(mech, casilla.getPosicion());
-            controlador.cambiarSeleccion(new SinSeleccion(controlador));
-            return;
-        }
-        controlador.ordenarMovimiento(mech, casilla.getPosicion());
+        controlador.informar("Presioná 'Mover' o 'Atacar' antes de elegir una casilla.");
     }
 
     @Override
@@ -34,24 +30,33 @@ public class MechSeleccionado implements EstadoSeleccion {
             return;
         }
         controlador.cambiarSeleccion(new MechSeleccionado(controlador, otroMech));
-        controlador.informar("Nuevo Mech seleccionado.");
+        controlador.informar("Otro Mech seleccionado. Elegí 'Mover' o 'Atacar'.");
     }
 
     @Override
     public void clickEnVek(Vek vek, Casilla casilla) {
-        controlador.ordenarAtaque(mech, casilla.getPosicion());
-        controlador.cambiarSeleccion(new SinSeleccion(controlador));
+        controlador.informar("Presioná 'Atacar' y luego seleccioná el objetivo.");
+    }
+
+    @Override
+    public void seleccionarMover() {
+        controlador.cambiarSeleccion(new ModoMover(controlador, mech));
+        controlador.informar("Modo Movimiento: elegí una casilla verde para desplazar el Mech.");
+    }
+
+    @Override
+    public void seleccionarAtacar() {
+        controlador.cambiarSeleccion(new ModoAtacar(controlador, mech));
+        controlador.informar("Modo Ataque: elegí una casilla naranja para disparar.");
+    }
+
+    @Override
+    public void actualizarPanelAcciones(PanelAcciones panelAcciones) {
+        panelAcciones.mostrarAccionesDeMech();
     }
 
     @Override
     public void resaltarEn(VistaTablero vistaTablero, ControladorPartida controlador) {
         vistaTablero.resaltarCasilla(mech.posicion(), Color.web("#1E88E5"));
-
-        for (Casilla alcanzable : controlador.obtenerCasillasAlcanzables(mech)) {
-            vistaTablero.resaltarCasilla(alcanzable.getPosicion(), Color.web("#43A047"));
-        }
-        for (Casilla objetivo : controlador.obtenerObjetivosValidos(mech)) {
-            vistaTablero.resaltarCasilla(objetivo.getPosicion(), Color.web("#FB8C00"));
-        }
     }
 }

@@ -137,6 +137,7 @@ public class ControladorPartida implements ManejadorFinDePartida {
                 juego.getTurnosTotales()
         );
         juego.getControladorDeshacer().actualizarVista(vistaPartida.getPanelAcciones());
+        estadoSeleccion.actualizarPanelAcciones(vistaPartida.getPanelAcciones());
         estadoSeleccion.resaltarEn(vistaPartida.getVistaTablero(), this);
         juego.verificarFinDePartida(this);
     }
@@ -187,5 +188,14 @@ public class ControladorPartida implements ManejadorFinDePartida {
         public void avanzar() {
             // La partida finalizó: no se programan nuevas transiciones
         }
+    }
+    public void alPresionarMover() {
+        estadoSeleccion.seleccionarMover();
+        refrescar();
+    }
+
+    public void alPresionarAtacar() {
+        estadoSeleccion.seleccionarAtacar();
+        refrescar();
     }
 }

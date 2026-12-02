@@ -30,11 +30,17 @@ public class App extends Application {
 
     private static final int TURNOS_TOTALES = 5;
 
+
     @Override
     public void start(Stage stage) {
         stage.setTitle("Into the Breach");
-        iniciarNuevaPartida(stage);
+        mostrarMenuPrincipal(stage);
         stage.show();
+    }
+
+    private void mostrarMenuPrincipal(Stage stage) {
+        VistaMenuPrincipal menu = new VistaMenuPrincipal(() -> iniciarNuevaPartida(stage));
+        stage.setScene(new Scene(menu, 1020, 760));
     }
 
     private void iniciarNuevaPartida(Stage stage) {
