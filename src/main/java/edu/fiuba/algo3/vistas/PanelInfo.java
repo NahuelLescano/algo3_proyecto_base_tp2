@@ -36,7 +36,8 @@ public class PanelInfo extends VBox {
     }
 
     public void actualizarEstado(String nombreFase, int turnoActual, int turnosTotales) {
-        etiquetaTurno.setText("Turno: " + turnoActual + " / " + turnosTotales);
+        int turnoVisible = Math.min(turnoActual, turnosTotales);
+        etiquetaTurno.setText("Turno: " + turnoVisible + " / " + turnosTotales);
         etiquetaFase.setText(nombreFase);
     }
 

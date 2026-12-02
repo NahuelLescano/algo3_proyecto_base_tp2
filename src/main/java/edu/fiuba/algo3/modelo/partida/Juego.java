@@ -206,6 +206,9 @@ public class Juego {
             agregarVek(vek);
         }
     }
+    public void verificarFinDePartida(ManejadorFinDePartida manejador) {
+        estadoPartida.notificarSiFinalizo(manejador);
+    }
 
     private Vek crearVekAlAzar() {
         VekFactory fabrica = new VekFactory();

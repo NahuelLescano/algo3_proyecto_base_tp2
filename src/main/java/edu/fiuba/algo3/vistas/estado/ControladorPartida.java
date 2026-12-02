@@ -2,27 +2,34 @@ package edu.fiuba.algo3.vistas.estado;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
-
 import edu.fiuba.algo3.modelo.partida.Juego;
+import edu.fiuba.algo3.modelo.partida.ManejadorFinDePartida;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.vistas.VistaFinDePartida;
 import edu.fiuba.algo3.vistas.VistaPartida;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
 import java.util.List;
 
-public class ControladorPartida {
+public class ControladorPartida implements ManejadorFinDePartida {
+
+    private static final Duration PAUSA_ENTRE_FASES = Duration.seconds(2);
 
     private final Juego juego;
     private final VistaPartida vistaPartida;
+    private final Runnable alReiniciar;
     private EstadoSeleccion estadoSeleccion;
-    private static final Duration PAUSA_ENTRE_FASES = Duration.seconds(2);
+    private EstadoFlujo estadoFlujo;
+    private PauseTransition pausaActual;
 
-    public ControladorPartida(Juego juego, VistaPartida vistaPartida) {
+    public ControladorPartida(Juego juego, VistaPartida vistaPartida, Runnable alReiniciar) {
         this.juego = juego;
         this.vistaPartida = vistaPartida;
+        this.alReiniciar = alReiniciar;
         this.estadoSeleccion = new SinSeleccion(this);
+        this.estadoFlujo = new FlujoEnCurso();
 
         vistaPartida.getVistaTablero().conectarControlador(this);
         vistaPartida.getPanelAcciones().conectarControlador(this);
@@ -94,6 +101,10 @@ public class ControladorPartida {
     }
 
     private void avanzarFasesAutomaticasHastaJugador() {
+        estadoFlujo.avanzar();
+    }
+
+    private void ejecutarPasoAutomatico() {
         String faseActual = juego.getNombreFaseActual();
 
         if ("Fase del Jugador".equals(faseActual)) {
@@ -108,12 +119,13 @@ public class ControladorPartida {
         informar("Ejecutando " + faseActual + "...");
         refrescar();
 
-        PauseTransition pausa = new PauseTransition(PAUSA_ENTRE_FASES);
-        pausa.setOnFinished(evento -> {
+        pausaActual = new PauseTransition(PAUSA_ENTRE_FASES);
+        pausaActual.setOnFinished(evento -> {
             juego.ejecutarFaseActual();
+            juego.verificarFinDePartida(this);
             avanzarFasesAutomaticasHastaJugador();
         });
-        pausa.play();
+        pausaActual.play();
     }
 
     private void refrescar() {
@@ -126,5 +138,54 @@ public class ControladorPartida {
         );
         juego.getControladorDeshacer().actualizarVista(vistaPartida.getPanelAcciones());
         estadoSeleccion.resaltarEn(vistaPartida.getVistaTablero(), this);
+        juego.verificarFinDePartida(this);
+    }
+
+    @Override
+    public void alGanar() {
+        detenerFlujo();
+        vistaPartida.mostrarFinDePartida(VistaFinDePartida.victoria(
+                juego.getRedElectrica(),
+                juego.getMechsVivos().size(),
+                juego.getTurnosTotales(),
+                alReiniciar
+        ));
+    }
+
+    @Override
+    public void alPerder() {
+        detenerFlujo();
+        vistaPartida.mostrarFinDePartida(VistaFinDePartida.derrota(
+                juego.getRedElectrica(),
+                juego.getTurnoActual(),
+                juego.getTurnosTotales(),
+                alReiniciar
+        ));
+    }
+
+    private void detenerFlujo() {
+        this.estadoFlujo = new FlujoFinalizado();
+        if (pausaActual != null) {
+            pausaActual.stop();
+        }
+        vistaPartida.getPanelAcciones().deshabilitarControlesJugador();
+    }
+
+    private interface EstadoFlujo {
+        void avanzar();
+    }
+
+    private class FlujoEnCurso implements EstadoFlujo {
+        @Override
+        public void avanzar() {
+            ejecutarPasoAutomatico();
+        }
+    }
+
+    private static class FlujoFinalizado implements EstadoFlujo {
+        @Override
+        public void avanzar() {
+            // La partida finalizó: no se programan nuevas transiciones
+        }
     }
 }

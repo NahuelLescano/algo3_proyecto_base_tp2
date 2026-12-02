@@ -14,6 +14,11 @@ public class Victoria implements EstadoPartida {
 
     @Override
     public EstadoPartida cambiarA(EstadoPartida nuevo) {
-        return this;    // el primer final es el definitivo
+        return this;
+        // el primer final es el definitivo
+    }
+    @Override
+    public void notificarSiFinalizo(ManejadorFinDePartida manejador) {
+        manejador.alGanar();
     }
 }

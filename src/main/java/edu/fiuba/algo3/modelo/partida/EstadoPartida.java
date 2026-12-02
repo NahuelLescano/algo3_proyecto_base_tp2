@@ -39,5 +39,8 @@ public interface EstadoPartida {
     default List<Casilla> obtenerObjetivosValidos(FaseDeTurno fase, Mech mech, Tablero tablero) {
         return Collections.emptyList();
     }
+    default void notificarSiFinalizo(ManejadorFinDePartida manejador) {
+
+    }
 
 }

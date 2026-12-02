@@ -12,8 +12,6 @@ import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.MechFactory;
-import edu.fiuba.algo3.modelo.unidad.Vek;
-import edu.fiuba.algo3.modelo.unidad.VekFactory;
 import edu.fiuba.algo3.vistas.estado.ControladorPartida;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -29,6 +27,12 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
+        stage.setTitle("Into the Breach");
+        iniciarNuevaPartida(stage);
+        stage.show();
+    }
+
+    private void iniciarNuevaPartida(Stage stage) {
         Random random = new Random();
         String[] mapa = new GeneradorDeMapa(random).generar();
 
@@ -47,9 +51,6 @@ public class App extends Application {
                 new MechsDestruidos(mechs),
                 new TurnosCompletados(turnos));
 
-
-
-
         Juego juego = new Juego(tablero, redElectrica, mechs, condiciones, turnos, random);
         juego.generarVeksIniciales(3);
         juego.generarPuntosEmergencia(2);
@@ -61,11 +62,13 @@ public class App extends Application {
                 new PanelAcciones()
         );
 
-        ControladorPartida controlador = new ControladorPartida(juego, vistaPartida);
+        ControladorPartida controlador = new ControladorPartida(
+                juego,
+                vistaPartida,
+                () -> iniciarNuevaPartida(stage)
+        );
         controlador.iniciar();
 
-        stage.setTitle("Into the Breach");
         stage.setScene(new Scene(vistaPartida, 1020, 760));
-        stage.show();
     }
 }
