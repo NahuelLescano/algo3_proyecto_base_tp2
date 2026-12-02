@@ -7,12 +7,14 @@ import java.util.Random;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.estructura.RedElectrica;
 import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.modelo.unidad.iavek.RegistradorDeAtaques;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 
-public class Juego {
+public class Juego implements RegistradorDeAtaques {
     private Tablero tablero;
     private RedElectrica redElectrica;
     private EstadoPartida estadoPartida;
@@ -59,25 +61,23 @@ public class Juego {
     }
 
     public void finalizarFaseJugador() {
-        estadoPartida.finalizarFaseJugador(this);
+        this.estadoPartida.finalizarFaseJugador(this);
     }
 
-    // --- Gestión de unidades ---
-
     public void agregarVek(Vek vek) {
-        veks.add(vek);
+        this.veks.add(vek);
     }
 
     public void agregarMech(Mech mech) {
-        mechs.add(mech);
+        this.mechs.add(mech);
     }
 
     public List<Mech> getMechs() {
-        return mechs;
+        return this.mechs;
     }
 
     public List<Vek> getVeks() {
-        return veks;
+        return this.veks;
     }
 
     public List<Vek> getVeksVivos() {
@@ -101,19 +101,19 @@ public class Juego {
     }
 
     public void agregarAtaqueAnunciado(AtaqueAnunciado ataque) {
-        ataquesAnunciados.add(ataque);
+        this.ataquesAnunciados.add(ataque);
     }
 
     public List<AtaqueAnunciado> getAtaquesAnunciados() {
-        return ataquesAnunciados;
+        return this.ataquesAnunciados;
     }
 
     public void limpiarAtaquesAnunciados() {
-        ataquesAnunciados.clear();
+        this.ataquesAnunciados.clear();
     }
 
     public void agregarPuntoEmergencia(PuntoEmergencia punto) {
-        puntosEmergencia.add(punto);
+        this.puntosEmergencia.add(punto);
     }
 
     public List<PuntoEmergencia> getPuntosEmergencia() {
@@ -121,36 +121,28 @@ public class Juego {
     }
 
     public void limpiarPuntosEmergencia() {
-        puntosEmergencia.clear();
+        this.puntosEmergencia.clear();
     }
 
-    // --- Turnos ---
-
     public int getTurnoActual() {
-        return turnos.getActual();
+        return this.turnos.getActual();
     }
 
     public int getTurnosTotales() {
-        return turnos.getTotal();
+        return this.turnos.getTotal();
     }
 
     public void avanzarTurno() {
-        turnos.avanzar();
+        this.turnos.avanzar();
     }
 
     public void reiniciarTurnosDeMechs() {
-        for (Mech mech : mechs) {
-            if (mech.estaVivo()) {
-                mech.reiniciarTurno();
-            }
-        }
+        this.mechs.forEach(Mech::reiniciarTurno);
     }
 
     public void iniciarAtaque(Mech mech, Casilla objetivo) {
         mech.iniciarAtaque(objetivo, tablero);
     }
-
-    // --- Acceso a componentes ---
 
     public Tablero getTablero() {
         return tablero;
@@ -164,7 +156,8 @@ public class Juego {
         return controladorDeshacer;
     }
 
-    public boolean estaEnCurso() {
-        return estadoPartida.estaEnCurso();
+    @Override
+    public void registrarAtaque(Vek vek, Direccion direccion) {
+        this.agregarAtaqueAnunciado(new AtaqueAnunciado(vek, direccion));
     }
 }

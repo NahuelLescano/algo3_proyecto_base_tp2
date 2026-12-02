@@ -5,7 +5,6 @@ import java.util.List;
 import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
@@ -35,6 +34,10 @@ public class CasillaDelTablero implements Casilla {
 
     public void avanzarDisparoSobreTerreno(Direccion direccion, Tablero tablero, Disparo disparo) {
         this.terreno.avanzarDisparoEnLinea(this, direccion, tablero, disparo);
+    }
+
+    public void agregarSiTerrenoEsSueloLibreA(List<Casilla> casillas) {
+        this.terreno.agregarSiEsSueloLibre(this, casillas);
     }
 
     @Override
@@ -122,17 +125,9 @@ public class CasillaDelTablero implements Casilla {
         estado.dibujarEn(renderizador);
     }
 
+    @Override
     public void recibirEmergencia(Vek vek, List<Vek> enJuego) {
         estado.recibirEmergencia(vek, this, enJuego);
     }
 
-    @Override
-    public void agregarSiEsEdificioA(List<Posicion> posiciones) {
-        terreno.agregarSiEsEdificio(posicion, posiciones);
-    }
-
-    @Override
-    public void agregarSiTerrenoEsSueloLibreA(List<Casilla> casillas) {
-        this.terreno.agregarSiEsSueloLibre(this, casillas);
-    }
 }

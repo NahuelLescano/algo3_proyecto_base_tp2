@@ -8,12 +8,12 @@ import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.unidad.avisos.Avisos;
 import edu.fiuba.algo3.modelo.unidad.estado.Sumergido;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
 import edu.fiuba.algo3.modelo.unidad.turno.Disponible;
 import edu.fiuba.algo3.modelo.unidad.turno.EstadoTurnoMech;
 import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
-import edu.fiuba.algo3.modelo.unidad.avisos.*;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 
 public class Mech extends Unidad {
@@ -47,7 +47,9 @@ public class Mech extends Unidad {
     }
 
     public void reiniciarTurno() {
-        this.estadoTurno = new Disponible();
+        if (estaVivo()) {
+            this.estadoTurno = new Disponible();
+        }
     }
 
     public void cambiarEstadoTurno(EstadoTurnoMech nuevoEstado) {
@@ -84,15 +86,16 @@ public class Mech extends Unidad {
         agregarEstado(new Sumergido());
     }
 
-    public void agregarAviso(Avisos aviso){
+    public void agregarAviso(Avisos aviso) {
         avisos.add(aviso);
     }
 
-    @Override 
-    public void morir(){
+    @Override
+    public void morir() {
         super.morir();
         avisos.forEach(Avisos::avisar);
     }
+
     @Override
     public void dibujarEn(RenderizadorCasilla renderizador) {
         arma.dibujarMech(renderizador, this);

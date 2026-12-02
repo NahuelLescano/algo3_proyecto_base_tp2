@@ -15,7 +15,6 @@ public interface EstadoCasilla {
     void recibirImpacto(int danio, CasillaDelTablero casilla);
     void recibirEmpuje(Unidad unidad, CasillaDelTablero casilla);
     void empujarHacia(Casilla casilla);
-    void recibirEmergencia(Vek vek, CasillaDelTablero casilla);
     void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas);
     void dibujarEn(RenderizadorCasilla renderizador);
     void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego);

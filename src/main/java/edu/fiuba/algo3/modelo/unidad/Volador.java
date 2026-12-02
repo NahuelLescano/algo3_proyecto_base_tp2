@@ -19,4 +19,9 @@ public class Volador implements Desplazamiento {
     public boolean puedeTerminarEn(Casilla casilla) {
         return !casilla.bloqueaElPaso() && !casilla.estaOcupada();
     }
+
+    @Override
+    public boolean puedeTerminarSeguramenteEn(Casilla casilla) {
+        return true;
+    }
 }

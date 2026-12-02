@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.unidad.iavek;
 
+import java.util.Optional;
+
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
@@ -9,7 +11,7 @@ import edu.fiuba.algo3.modelo.unidad.Vek;
 public class ReglaAtacarMech implements ReglaDeComportamiento {
 
     @Override
-    public DecisionVek ejecutar(Vek vek, Tablero tablero) {
+    public Optional<DecisionVek> ejecutar(Vek vek, Tablero tablero) {
         for (Posicion destino : IAVek.candidatas(vek, tablero)) {
             Casilla casillaDestino = tablero.buscarCasilla(destino);
 
@@ -18,11 +20,11 @@ public class ReglaAtacarMech implements ReglaDeComportamiento {
                         .primerObjetivoEnLinea(direccion, tablero);
 
                 if (objetivo.tieneMechVivo() && vek.puedeAtacarA(casillaDestino, objetivo, tablero)) {
-                    return new DecisionVek(destino, direccion);
+                    return Optional.of(new DecisionConAtaque(destino, direccion));
                 }
             }
         }
 
-        return null;
+        return Optional.empty();
     }
 }

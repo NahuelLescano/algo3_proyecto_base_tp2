@@ -155,6 +155,10 @@ public abstract class Unidad {
         return this.vidaActual;
     }
 
+    public boolean puedeTerminarSeguramenteEn(Casilla casilla) {
+        return this.desplazamiento != null && this.desplazamiento.puedeTerminarSeguramenteEn(casilla);
+    }
+
     protected Casilla obtenerCasillaActual() {
         return this.casilla;
     }

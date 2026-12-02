@@ -27,8 +27,6 @@ public interface Casilla extends Destino {
     boolean esEdificio();
     boolean tieneMechVivo();
 
-    void agregarSiTerrenoEsSueloLibreA(List<Casilla> casillas);
-    void agregarSiEsEdificioA(List<Posicion> posiciones);
     void agregarSiEsSueloLibreA(List<Casilla> casillas);
     void dibujarEn(RenderizadorCasilla renderizador);
     void recibirEmergencia(Vek vek, List<Vek> enJuego);

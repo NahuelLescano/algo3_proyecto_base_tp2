@@ -1,5 +1,18 @@
 package edu.fiuba.algo3.entrega_1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.CasillaDelTablero;
 import edu.fiuba.algo3.modelo.casilla.CasillaInexistente;
@@ -8,14 +21,6 @@ import edu.fiuba.algo3.modelo.casilla.CasillaVacia;
 import edu.fiuba.algo3.modelo.terreno.Suelo;
 import edu.fiuba.algo3.modelo.terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-
-import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class SueloLibreCasillasUnitTest {
 
@@ -35,14 +40,10 @@ public class SueloLibreCasillasUnitTest {
     public void test02CasillaVaciaLePreguntaAlTerreno() {
         CasillaVacia estado = new CasillaVacia();
         CasillaDelTablero casilla = mock(CasillaDelTablero.class);
-        Terreno terreno = mock(Terreno.class);
         List<Casilla> lista = new ArrayList<>();
 
-        when(casilla.getTerreno()).thenReturn(terreno);
-
         estado.agregarSiEsSueloLibreA(casilla, lista);
-
-        verify(terreno).agregarSiEsSueloLibre(casilla, lista);
+        verify(casilla).agregarSiTerrenoEsSueloLibreA(lista);
     }
 
     @Test

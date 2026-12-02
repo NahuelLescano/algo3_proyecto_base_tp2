@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.casilla;
 
+import java.util.List;
 import java.util.Optional;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;
@@ -28,17 +29,15 @@ public class CasillaOcupada implements EstadoCasilla {
         unidad.recibirDanio(danio);
     }
 
+    @Override
     public void recibirEmpuje(Unidad empujada, CasillaDelTablero casilla) {
         empujada.recibirDanio(1);
         unidad.recibirDanio(1);
     }
 
+    @Override
     public void empujarHacia(Casilla destino) {
         destino.recibirEmpuje(unidad);
-    }
-
-    public void recibirEmergencia(Vek vek, CasillaDelTablero casilla) {
-        unidad.recibirDanio(1);
     }
 
     @Override
@@ -61,6 +60,14 @@ public class CasillaOcupada implements EstadoCasilla {
     @Override
     public boolean tieneMechVivo() {
         return this.unidad.esMech() && this.unidad.estaVivo();
->>>>>>> refactor
+    }
+
+    @Override
+    public void agregarSiEsSueloLibreA(CasillaDelTablero casilla, List<Casilla> casillas) {
+    }
+
+    @Override
+    public void recibirEmergencia(Vek vek, CasillaDelTablero casilla, List<Vek> enJuego) {
+        unidad.recibirDanio(1);
     }
 }

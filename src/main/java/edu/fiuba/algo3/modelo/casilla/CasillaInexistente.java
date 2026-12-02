@@ -6,7 +6,6 @@ import edu.fiuba.algo3.modelo.arma.Disparo;
 import edu.fiuba.algo3.modelo.estructura.ObservadorEdificio;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
 import edu.fiuba.algo3.modelo.unidad.Vek;
@@ -89,11 +88,7 @@ public class CasillaInexistente implements Casilla {
         // No dibuja nada porque está fuera de los límites del tablero
     }
 
+    @Override
     public void recibirEmergencia(Vek vek, List<Vek> enJuego) {
     }
-
-    @Override
-    public void agregarSiEsEdificioA(List<Posicion> posiciones) {
-    }
-
 }

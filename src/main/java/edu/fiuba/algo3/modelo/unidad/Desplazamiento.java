@@ -7,4 +7,5 @@ public interface Desplazamiento {
     void afectar(Efecto efecto, Unidad unidad);
     boolean puedeAtravesar(Casilla casilla);
     boolean puedeTerminarEn(Casilla casilla);
+    boolean puedeTerminarSeguramenteEn(Casilla casilla);
 }

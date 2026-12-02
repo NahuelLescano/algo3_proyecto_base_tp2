@@ -32,4 +32,9 @@ public class Terrestre implements Desplazamiento {
     public boolean puedeTerminarEn(Casilla casilla) {
         return puedeAtravesar(casilla);
     }
+
+    @Override
+    public boolean puedeTerminarSeguramenteEn(Casilla casilla) {
+        return !casilla.esHostilParaTerrestre();
+    }
 }

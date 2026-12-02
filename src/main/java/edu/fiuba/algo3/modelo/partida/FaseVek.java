@@ -8,24 +8,23 @@ import edu.fiuba.algo3.modelo.unidad.iavek.DecisionVek;
 import edu.fiuba.algo3.modelo.unidad.iavek.IAVek;
 
 public class FaseVek implements FaseDeTurno {
+    private final IAVek ia;
+
+    public FaseVek() {
+        this(new IAVek());
+    }
+
+    public FaseVek(IAVek ia) {
+        this.ia = ia;
+    }
 
     @Override
     public void ejecutar(Juego juego) {
         Tablero tablero = juego.getTablero();
-        IAVek ia = new IAVek();
-        List<Vek> veksVivos = juego.getVeksVivos();
 
-        for (Vek vek : veksVivos) {
+        for (Vek vek : juego.getVeksVivos()) {
             DecisionVek decision = ia.decidir(vek, tablero);
-
-            if (!decision.getDestino().equals(vek.posicionEn(tablero))) {
-                tablero.moverUnidad(vek, decision.getDestino());
-            }
-
-            if (decision.ataca()) {
-                juego.agregarAtaqueAnunciado(
-                        new AtaqueAnunciado(vek, decision.getDireccionAtaque()));
-            }
+            decision.aplicar(vek, tablero, juego);
         }
 
         juego.cambiarFase(new FaseJugador());

@@ -2,24 +2,24 @@ package edu.fiuba.algo3.modelo.unidad.iavek;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.terreno.Edificio;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 
 public class ReglaAcercarseEdificio implements ReglaDeComportamiento {
 
     @Override
-    public DecisionVek ejecutar(Vek vek, Tablero tablero) {
+    public Optional<DecisionVek> ejecutar(Vek vek, Tablero tablero) {
         List<Posicion> edificios = posicionesDeEdificios(tablero);
         if (edificios.isEmpty()) {
-            return null;
+            return Optional.empty();
         }
 
-        Posicion mejorDestino = vek.posicionEn(tablero);
-        int mejorDistancia = distanciaAlEdificioMasCercano(mejorDestino, edificios);
+        Posicion mejorDestino = null;
+        int mejorDistancia = Integer.MAX_VALUE;
 
         for (Posicion candidata : IAVek.candidatas(vek, tablero)) {
             int distancia = distanciaAlEdificioMasCercano(candidata, edificios);
@@ -29,14 +29,14 @@ public class ReglaAcercarseEdificio implements ReglaDeComportamiento {
             }
         }
 
-        return DecisionVek.sinAtaque(mejorDestino);
+        return Optional.of(new DecisionSinAtaque(mejorDestino));
     }
 
     private List<Posicion> posicionesDeEdificios(Tablero tablero) {
         List<Posicion> edificios = new ArrayList<>();
         for (Casilla casilla : tablero.getCasillas()) {
             if (casilla.esEdificio()) {
-                tablero.agregarPosicionDe(casilla, edificios);
+                edificios.add(tablero.posicionDe(casilla));
             }
         }
         return edificios;
