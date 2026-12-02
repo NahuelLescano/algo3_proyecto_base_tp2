@@ -15,11 +15,11 @@ import java.util.List;
 
 public class ControladorPartida implements ManejadorFinDePartida {
 
-    private static final Duration PAUSA_ENTRE_FASES = Duration.seconds(2);
+    private Duration PAUSA_ENTRE_FASES = Duration.seconds(2);
 
-    private final Juego juego;
-    private final VistaPartida vistaPartida;
-    private final Runnable alReiniciar;
+    private Juego juego;
+    private VistaPartida vistaPartida;
+    private Runnable alReiniciar;
     private EstadoSeleccion estadoSeleccion;
     private EstadoFlujo estadoFlujo;
     private PauseTransition pausaActual;

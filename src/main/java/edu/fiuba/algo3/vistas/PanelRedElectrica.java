@@ -9,7 +9,7 @@ import javafx.scene.text.Font;
 
 public class PanelRedElectrica extends HBox {
 
-    private static final int CAPACIDAD_MAXIMA = 5;
+    private int CAPACIDAD_MAXIMA = 5;
 
     public PanelRedElectrica() {
         setSpacing(6);

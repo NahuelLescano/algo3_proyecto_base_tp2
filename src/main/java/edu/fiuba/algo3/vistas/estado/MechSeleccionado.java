@@ -8,8 +8,8 @@ import javafx.scene.paint.Color;
 
 public class MechSeleccionado implements EstadoSeleccion {
 
-    private final ControladorPartida controlador;
-    private final Mech mech;
+    private ControladorPartida controlador;
+    private Mech mech;
 
     public MechSeleccionado(ControladorPartida controlador, Mech mech) {
         this.controlador = controlador;

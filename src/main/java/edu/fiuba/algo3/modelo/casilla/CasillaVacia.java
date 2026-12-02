@@ -4,7 +4,6 @@ import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.tablero.*;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.arma.Disparo;

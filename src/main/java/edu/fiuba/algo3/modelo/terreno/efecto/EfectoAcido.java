@@ -1,7 +1,6 @@
 package edu.fiuba.algo3.modelo.terreno.efecto;
 
 import edu.fiuba.algo3.modelo.unidad.Unidad;
-import edu.fiuba.algo3.modelo.unidad.estado.Contaminada;
 
 public class EfectoAcido implements Efecto {
     @Override

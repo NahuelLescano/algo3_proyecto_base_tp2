@@ -9,9 +9,9 @@ import javafx.scene.layout.HBox;
 
 public class PanelAcciones extends HBox implements VistaDeshacer {
 
-    private final Button botonDeshacer;
-    private final Button botonFinalizarTurno;
-    private final Button botonSalir;
+    private Button botonDeshacer;
+    private Button botonFinalizarTurno;
+    private Button botonSalir;
 
     public PanelAcciones() {
         setSpacing(14);
