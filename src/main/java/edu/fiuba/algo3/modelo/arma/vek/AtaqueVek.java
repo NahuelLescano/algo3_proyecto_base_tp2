@@ -12,4 +12,5 @@ public interface AtaqueVek {
     void atacar(Tablero tablero, Posicion origen, Posicion objetivo);
     void dibujarVek(RenderizadorCasilla renderizador, Vek vek);
     List<Posicion> posicionesAfectadas(Tablero tablero, Posicion origen, Direccion direccion);
+    Posicion blancoDesde(Tablero tablero, Posicion origen, Direccion direccion);
 }

@@ -20,9 +20,9 @@ import edu.fiuba.algo3.modelo.partida.Juego;
 import edu.fiuba.algo3.modelo.estructura.RedElectrica;
 import edu.fiuba.algo3.modelo.partida.ContadorDeTurnos;
 import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
-import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.unidad.ia.*;
 
 
 public class JuegoUnitTest {
@@ -32,6 +32,7 @@ public class JuegoUnitTest {
     private Random random;
     private ContadorDeTurnos turnos;
     private List<Mech> mechs;
+    private ReglaDeComportamiento ia;
 
     @BeforeEach
     public void preparar() {
@@ -40,10 +41,11 @@ public class JuegoUnitTest {
         random = mock(Random.class);
         turnos = mock(ContadorDeTurnos.class);
         mechs = Arrays.asList(mock(Mech.class), mock(Mech.class), mock(Mech.class));
+        ia = mock(ReglaDeComportamiento.class);
     }
 
     private Juego crearJuego(List<CondicionDeFin> condiciones) {
-        return new Juego(tablero, red, mechs, condiciones, turnos, random);
+        return new Juego(tablero, red, mechs, condiciones, turnos, ia, random);
     }
 
     @Test

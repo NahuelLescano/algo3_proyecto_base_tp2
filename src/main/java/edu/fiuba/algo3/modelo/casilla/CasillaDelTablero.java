@@ -117,4 +117,9 @@ public class CasillaDelTablero implements Casilla {
             casillas.add(this);
         }
     }
+
+    @Override
+    public void agregarSiEsMechA(List<Posicion>  posiciones){
+        estado.agregarSiEsMechA(posiciones);
+    }
 }

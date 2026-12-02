@@ -7,6 +7,7 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.terreno.efecto.Efecto;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Terrestre implements Desplazamiento {
@@ -36,6 +37,24 @@ public class Terrestre implements Desplazamiento {
                 frontera = siguienteFrontera;
             }
             return alcanzables;
+        }
+
+    @Override
+        public List<Posicion> destinosPara(Tablero tablero, Posicion origen, int rango) {
+            List<Casilla> libres = new ArrayList<>();
+            for (Casilla casilla : casillasAlcanzables(tablero, origen, rango)) {
+                casilla.agregarSiEsSueloLibreA(libres);
+            }
+            List<Posicion> destinos = new ArrayList<>();
+            destinos.add(origen);
+            for (Casilla casilla : libres) {
+                Posicion posicion = casilla.getPosicion();
+                if (!destinos.contains(posicion)) {
+                    destinos.add(posicion);
+                }
+            }
+            Collections.sort(destinos);
+            return destinos;
         }
 
     }

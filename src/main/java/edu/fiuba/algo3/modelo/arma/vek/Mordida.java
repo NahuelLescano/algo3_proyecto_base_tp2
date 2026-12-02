@@ -36,4 +36,9 @@ public class Mordida implements AtaqueVek {
     public void dibujarVek(RenderizadorCasilla renderizador, Vek vek) {
         renderizador.dibujarSaltador(vek);
     }
+
+    @Override
+    public Posicion blancoDesde(Tablero tablero, Posicion origen, Direccion direccion){
+        return origen.desplazar(direccion);
+    }
 }

@@ -73,4 +73,10 @@ public class CasillaOcupada implements EstadoCasilla {
     public void agregarSiEsTransitableTerrestreA(CasillaDelTablero casilla, List<Casilla> casillas){
 
     }
+
+    @Override 
+    public void agregarSiEsMechA(List<Posicion> posiciones){
+        unidad.agregarSiEsMechA(posiciones);
+    }
+
 }

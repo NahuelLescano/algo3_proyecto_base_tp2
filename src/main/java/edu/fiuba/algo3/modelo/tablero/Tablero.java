@@ -114,4 +114,21 @@ public class Tablero {
         return origen;   
     }
     
+
+
+    public List<Posicion> posicionesDeEdificios() {
+        List<Posicion> posiciones = new ArrayList<>();
+        for (Casilla casilla : casillas.values()) {
+            casilla.agregarSiEsEdificioA(posiciones);
+        }
+        return posiciones;
+    }
+
+    public List<Posicion> posicionesDeMechs() {
+        List<Posicion> posiciones = new ArrayList<>();
+        for (Casilla casilla : casillas.values()) {
+            casilla.agregarSiEsMechA(posiciones);
+        }
+        return posiciones;
+    }
 }

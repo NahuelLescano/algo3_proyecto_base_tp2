@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Posicion {
+public class Posicion implements Comparable<Posicion>{
     private int columna;
     private int fila;
 
@@ -86,4 +86,12 @@ public class Posicion {
         }
         return anillo;
     }
+
+    @Override
+        public int compareTo(Posicion otra) {
+            if (fila != otra.fila) {
+                return Integer.compare(fila, otra.fila);
+            }
+            return Integer.compare(columna, otra.columna);
+        }
 }

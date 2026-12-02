@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.unidad;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
@@ -37,5 +38,19 @@ public class Volador implements Desplazamiento {
         }
         alcanzables.remove(tablero.buscarCasilla(origen));
         return alcanzables;
+    }
+
+    @Override
+    public List<Posicion> destinosPara(Tablero tablero, Posicion origen, int rango) {
+        List<Posicion> destinos = new ArrayList<>();
+        destinos.add(origen);
+        for (Casilla casilla : casillasAlcanzables(tablero, origen, rango)) {
+            Posicion posicion = casilla.getPosicion();
+            if (!destinos.contains(posicion)) {
+                destinos.add(posicion);
+            }
+        }
+        Collections.sort(destinos);
+        return destinos;
     }
 }

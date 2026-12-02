@@ -12,7 +12,12 @@ import edu.fiuba.algo3.modelo.tablero.ParserTablero;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.MechFactory;
+import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoEdificio;
+import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoMech;
+import edu.fiuba.algo3.modelo.unidad.ia.ReglaAcercarse;
+import edu.fiuba.algo3.modelo.unidad.ia.ReglaAtacar;
 import edu.fiuba.algo3.vistas.estado.ControladorPartida;
+import edu.fiuba.algo3.modelo.unidad.ia.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -51,7 +56,9 @@ public class App extends Application {
                 new MechsDestruidos(mechs),
                 new TurnosCompletados(turnos));
 
-        Juego juego = new Juego(tablero, redElectrica, mechs, condiciones, turnos, random);
+        ReglaDeComportamiento ia = new ReglaAtacar(new ObjetivoEdificio(), new ReglaAtacar(new ObjetivoMech(), new ReglaAcercarse()));
+
+        Juego juego = new Juego(tablero, redElectrica, mechs, condiciones, turnos, ia, random);
         juego.generarVeksIniciales(3);
         juego.generarPuntosEmergencia(2);
 

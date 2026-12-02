@@ -126,4 +126,6 @@ public abstract class Unidad {
     public int obtenerVida() {
         return this.vidaActual;
     }
+
+    public void agregarSiEsMechA(List<Posicion> posiciones){}
 }

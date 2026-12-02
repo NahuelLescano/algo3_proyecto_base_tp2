@@ -88,5 +88,9 @@ public class CasillaInexistente implements Casilla {
     public void agregarSiExisteA(List<Casilla> casillas) {
 
     }
+
+    @Override
+    public void agregarSiEsMechA(List<Posicion>  posiciones){
+    }
     
 }

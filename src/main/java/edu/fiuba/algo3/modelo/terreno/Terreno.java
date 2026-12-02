@@ -24,5 +24,4 @@ public interface Terreno {
     default void agregarSiEsEdificio(Posicion posicion, List<Posicion> posiciones) {}
     Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion);
     void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas);
-
 }

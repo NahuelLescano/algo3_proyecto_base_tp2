@@ -49,4 +49,13 @@ public class EscupirAcido implements AtaqueVek {
     public void dibujarVek(RenderizadorCasilla renderizador, Vek vek) {
         renderizador.dibujarLuciernaga(vek);
     }
+
+    @Override
+    public Posicion blancoDesde(Tablero tablero, Posicion origen, Direccion direccion) {
+        List<Posicion> trayectoria = posicionesAfectadas(tablero, origen, direccion);
+        if (trayectoria.isEmpty()) {
+            return origen;
+        }
+        return trayectoria.get(trayectoria.size() - 1);
+    }
 }

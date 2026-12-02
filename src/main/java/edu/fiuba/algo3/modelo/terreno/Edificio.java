@@ -86,4 +86,5 @@ public class Edificio implements Terreno, Daniable {
     public void agregarSiEsTransitableTerrestre(Casilla casilla, List<Casilla> casillas) {
         // No es transitable ni permite aterrizar
     }
+
 }

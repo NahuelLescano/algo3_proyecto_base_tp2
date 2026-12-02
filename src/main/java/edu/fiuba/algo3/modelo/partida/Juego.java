@@ -14,6 +14,7 @@ import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
 import edu.fiuba.algo3.modelo.unidad.VekFactory;
 import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
+import edu.fiuba.algo3.modelo.unidad.ia.*;
 
 public class Juego {
     private Tablero tablero;
@@ -26,10 +27,11 @@ public class Juego {
     private List<PuntoEmergencia> puntosEmergencia;
     private ControladorDeshacer controladorDeshacer;
     private ContadorDeTurnos turnos;
+    private ReglaDeComportamiento ia;
     private Random random;
 
     public Juego(Tablero tablero, RedElectrica redElectrica, List<Mech> mechs,
-                 List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, Random random) {
+                 List<CondicionDeFin> condiciones, ContadorDeTurnos turnos, ReglaDeComportamiento ia, Random random) {
         this.tablero = tablero;
         this.redElectrica = redElectrica;
         this.mechs = mechs;
@@ -42,6 +44,7 @@ public class Juego {
 
         this.estadoPartida = new EnCurso();
         this.faseActual = new FaseVek();
+        this.ia = ia;
         this.random = random;
 
         tablero.registrarObservadorEnEdificios(redElectrica);
@@ -228,5 +231,9 @@ public class Juego {
             Vek vek = crearVekAlAzar();
             agregarPuntoEmergencia(new PuntoEmergencia(pos, vek));
         }
+    }
+
+    public void hacerActuar(Vek vek) {
+        ia.resolver(vek, this);
     }
 }

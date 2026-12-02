@@ -113,4 +113,9 @@ public class Mech extends Unidad {
         manejador.clickEnMech(this, casilla);
     }
 
+    
+    @Override
+    public void agregarSiEsMechA(List<Posicion> posiciones){
+        posiciones.add(posicion());
+    }
 }

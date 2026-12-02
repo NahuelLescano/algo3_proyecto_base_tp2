@@ -29,5 +29,5 @@ public interface Casilla extends Destino {
     Posicion siguienteEnTrayectoria(Posicion actual, Direccion direccion);
     void agregarSiEsTransitableTerrestreA(List<Casilla> casillas);
     void agregarSiExisteA(List<Casilla> casillas);
-
+    void agregarSiEsMechA(List<Posicion>  posiciones);
 }

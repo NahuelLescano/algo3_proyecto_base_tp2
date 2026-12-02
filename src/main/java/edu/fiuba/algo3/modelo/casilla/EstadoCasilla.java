@@ -25,6 +25,6 @@ public interface EstadoCasilla {
     void alSerClickeada(CasillaDelTablero casilla, ManejadorClickCasilla manejador);
     Posicion siguienteEnTrayectoria(CasillaDelTablero casilla, Posicion actual, Direccion direccion);
     void agregarSiEsTransitableTerrestreA(CasillaDelTablero casilla, List<Casilla> casillas);
-
+    void agregarSiEsMechA(List<Posicion> posiciones);
 }
  

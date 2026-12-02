@@ -10,4 +10,6 @@ import java.util.List;
 public interface Desplazamiento {
     public void afectar(Efecto efecto, Unidad unidad);
     List<Casilla> casillasAlcanzables(Tablero tablero, Posicion origen, int rango);
+    List<Posicion> destinosPara(Tablero tablero, Posicion origen, int rango);
+
 }
