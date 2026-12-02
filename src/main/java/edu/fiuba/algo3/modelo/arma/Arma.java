@@ -16,4 +16,6 @@ public interface Arma {
 
     List<Casilla> objetivosValidos(Tablero tablero, Posicion origen);
 
+
+
 }

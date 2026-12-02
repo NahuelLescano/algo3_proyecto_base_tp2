@@ -15,7 +15,7 @@ public class FaseEmergencia implements FaseDeTurno {
 
         juego.limpiarPuntosEmergencia();
         juego.avanzarTurno();
-        juego.generarPuntosEmergencia(2);
+        juego.generarPuntosEmergencia(1);
         juego.cambiarFase(new FaseVek());
     }
 }

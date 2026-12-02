@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 
 public class VistaMenuPrincipal extends VBox {
 
-    public VistaMenuPrincipal(Runnable alJugar) {
+    public VistaMenuPrincipal(GestorMusica gestorMusica, Runnable alJugar) {
         setSpacing(28);
         setPadding(new Insets(40));
         setAlignment(Pos.CENTER);
@@ -28,9 +28,11 @@ public class VistaMenuPrincipal extends VBox {
         Button botonSalir = crearBoton("SALIR", "#B71C1C", "#D32F2F");
         botonSalir.setOnAction(e -> Platform.exit());
 
-        VBox contenedorBotones = new VBox(16, botonJugar, botonSalir);
-        contenedorBotones.setAlignment(Pos.CENTER);
-        contenedorBotones.setPadding(new Insets(12, 0, 0, 0));
+
+        BotonMusica botonMusica = new BotonMusica(gestorMusica);
+
+        VBox contenedorBotones = new VBox(16, botonJugar, botonMusica, botonSalir);
+
 
         getChildren().addAll(logo, contenedorBotones);
     }

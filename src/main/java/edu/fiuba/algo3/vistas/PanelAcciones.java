@@ -19,7 +19,7 @@ public class PanelAcciones extends HBox {
     private final Button botonFinalizarTurno;
     private final Button botonSalir;
 
-    public PanelAcciones() {
+    public PanelAcciones(GestorMusica gestorMusica) {
         setSpacing(14);
         setPadding(new Insets(12));
         setAlignment(Pos.CENTER);
@@ -38,8 +38,11 @@ public class PanelAcciones extends HBox {
         this.botonSalir = crearBoton("Salir", "#B71C1C");
 
         this.botonSalir.setOnAction(e -> Platform.exit());
+        BotonMusica botonMusica = new BotonMusica(gestorMusica);
 
-        getChildren().addAll(contenedorAccionesMech, botonDeshacer, botonFinalizarTurno, botonSalir);
+        getChildren().addAll(contenedorAccionesMech, botonDeshacer, botonFinalizarTurno, botonMusica, botonSalir);
+
+
     }
 
     private Button crearBoton(String texto, String colorFondo) {
@@ -111,4 +114,5 @@ public class PanelAcciones extends HBox {
         deshabilitarDeshacer();
         ocultarAccionesDeMech();
     }
+
 }

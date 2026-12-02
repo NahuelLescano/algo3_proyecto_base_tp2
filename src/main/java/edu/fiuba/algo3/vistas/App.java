@@ -29,6 +29,7 @@ import java.util.Random;
 public class App extends Application {
 
     private static final int TURNOS_TOTALES = 5;
+    private final GestorMusica gestorMusica = new GestorMusica();
 
 
     @Override
@@ -39,7 +40,7 @@ public class App extends Application {
     }
 
     private void mostrarMenuPrincipal(Stage stage) {
-        VistaMenuPrincipal menu = new VistaMenuPrincipal(() -> iniciarNuevaPartida(stage));
+        VistaMenuPrincipal menu = new VistaMenuPrincipal(gestorMusica, () -> iniciarNuevaPartida(stage));
         stage.setScene(new Scene(menu, 1020, 760));
     }
 
@@ -66,13 +67,13 @@ public class App extends Application {
 
         Juego juego = new Juego(tablero, redElectrica, mechs, condiciones, turnos, ia, random);
         juego.generarVeksIniciales(3);
-        juego.generarPuntosEmergencia(2);
+        juego.generarPuntosEmergencia(1);
 
         VistaPartida vistaPartida = new VistaPartida(
                 new PanelRedElectrica(),
                 new PanelInfo(),
                 new VistaTablero(juego),
-                new PanelAcciones()
+                new PanelAcciones(gestorMusica)
         );
 
         ControladorPartida controlador = new ControladorPartida(
