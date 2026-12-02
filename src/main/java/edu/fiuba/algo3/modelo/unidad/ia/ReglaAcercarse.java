@@ -1,6 +1,5 @@
 package edu.fiuba.algo3.modelo.unidad.ia;
 
-import java.util.List;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.partida.*;
 import edu.fiuba.algo3.modelo.unidad.*;

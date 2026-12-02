@@ -3,14 +3,11 @@ package edu.fiuba.algo3.entrega_3;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
-import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.unidad.*;
 import edu.fiuba.algo3.modelo.tablero.*;
 
 import java.util.List;
-import java.util.ArrayList;
+
 import java.util.Arrays;
 
 public class EspiralUnitTest {

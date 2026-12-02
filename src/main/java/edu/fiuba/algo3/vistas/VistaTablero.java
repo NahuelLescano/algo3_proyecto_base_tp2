@@ -12,9 +12,9 @@ import java.util.List;
 
 public class VistaTablero extends GridPane {
 
-    private static final int DIMENSION = 8;
-    private final Juego juego;
-    private final VistaCasilla[][] celdas;
+    private int DIMENSION = 8;
+    private Juego juego;
+    private VistaCasilla[][] celdas;
 
     public VistaTablero(Juego juego) {
         this.juego = juego;

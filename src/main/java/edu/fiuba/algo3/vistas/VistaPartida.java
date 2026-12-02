@@ -7,10 +7,10 @@ import javafx.scene.layout.VBox;
 
 public class VistaPartida extends StackPane {
 
-    private final PanelRedElectrica panelRedElectrica;
-    private final PanelInfo panelInfo;
-    private final VistaTablero vistaTablero;
-    private final PanelAcciones panelAcciones;
+    private PanelRedElectrica panelRedElectrica;
+    private PanelInfo panelInfo;
+    private VistaTablero vistaTablero;
+    private PanelAcciones panelAcciones;
 
     public VistaPartida(PanelRedElectrica panelRedElectrica, PanelInfo panelInfo,
                         VistaTablero vistaTablero, PanelAcciones panelAcciones) {

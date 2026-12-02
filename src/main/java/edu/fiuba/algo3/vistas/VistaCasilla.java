@@ -15,11 +15,11 @@ import java.util.Map;
 
 public class VistaCasilla extends StackPane implements RenderizadorCasilla {
 
-    private static final double TAMANIO = 64;
-    private static final Map<String, Image> CACHE_ICONOS = new HashMap<>();
+    private double TAMANIO = 64;
+    private Map<String, Image> CACHE_ICONOS = new HashMap<>();
 
-    private final Rectangle fondo;
-    private final Rectangle bordeOverlay;
+    private Rectangle fondo;
+    private Rectangle bordeOverlay;
 
     public VistaCasilla() {
         this.fondo = new Rectangle(TAMANIO, TAMANIO, Color.web("#EEEEEE"));
@@ -102,12 +102,12 @@ public class VistaCasilla extends StackPane implements RenderizadorCasilla {
     // --- Mechs ---
     @Override
     public void dibujarMechCombate(Mech m) {
-        establecerUnidad("🤖", "M·" + m.obtenerVida(), Color.web("#1E88E5"));
+        establecerUnidad("🦾", "M·" + m.obtenerVida(), Color.web("#1E88E5"));
     }
 
     @Override
     public void dibujarMechCanon(Mech m) {
-        establecerUnidad("🦾", "M·" + m.obtenerVida(), Color.web("#1E88E5"));
+        establecerUnidad("🔫", "M·" + m.obtenerVida(), Color.web("#1E88E5"));
     }
 
     @Override

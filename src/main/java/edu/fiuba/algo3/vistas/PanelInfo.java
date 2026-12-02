@@ -8,9 +8,9 @@ import javafx.scene.layout.VBox;
 
 public class PanelInfo extends VBox {
 
-    private final Label etiquetaTurno;
-    private final Label etiquetaFase;
-    private final Label etiquetaMensaje;
+    private Label etiquetaTurno;
+    private Label etiquetaFase;
+    private Label etiquetaMensaje;
 
     public PanelInfo() {
         setSpacing(6);

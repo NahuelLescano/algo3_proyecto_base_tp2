@@ -67,8 +67,8 @@ public class Tablero {
     }
 
     public void empujar(Posicion origen, Direccion direccion) {
-        Casilla casillaOrigen = buscarCasillaExistente(origen);
-        Casilla casillaDestino = buscarCasillaExistente(origen.desplazar(direccion));
+        Casilla casillaOrigen = buscarCasilla(origen);
+        Casilla casillaDestino = buscarCasilla(origen.desplazar(direccion));
 
         casillaOrigen.empujarHacia(casillaDestino);
     }

@@ -15,6 +15,7 @@ import edu.fiuba.algo3.modelo.unidad.turno.MementoMech;
 import edu.fiuba.algo3.modelo.unidad.avisos.*;
 import edu.fiuba.algo3.vistas.RenderizadorCasilla;
 import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
+import edu.fiuba.algo3.modelo.excepciones.MovimientoInvalidoException;
 
 public class Mech extends Unidad {
     private Arma arma;
@@ -63,6 +64,9 @@ public class Mech extends Unidad {
     }
 
     public void ejecutarDesplazamiento(Casilla destino, Tablero tablero) {
+    if (!calcularCasillasAlcanzables(tablero).contains(destino)) {
+        throw new MovimientoInvalidoException("El destino está fuera del alcance de movimiento");
+    }
         tablero.moverUnidad(this, destino.getPosicion());
     }
 

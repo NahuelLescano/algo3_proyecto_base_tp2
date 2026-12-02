@@ -4,29 +4,9 @@ package edu.fiuba.algo3.entrega_3;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.never;
-import static org.mockito.ArgumentMatchers.any;
-
-import java.util.Random;
-import java.util.List;
-import java.util.Arrays;
-import java.util.Collections;
 import static org.junit.jupiter.api.Assertions.*;
-
-import edu.fiuba.algo3.modelo.casilla.Casilla;
-import edu.fiuba.algo3.modelo.casilla.ManejadorClickCasilla;
-import edu.fiuba.algo3.modelo.estructura.RedElectrica;
-import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.unidad.*;
-import edu.fiuba.algo3.modelo.unidad.turno.ControladorDeshacer;
-import edu.fiuba.algo3.modelo.unidad.ia.*;
-import edu.fiuba.algo3.modelo.partida.*;
-import edu.fiuba.algo3.modelo.arma.vek.*;
 
 public class BlancoLuciernagaUnitTest {
 

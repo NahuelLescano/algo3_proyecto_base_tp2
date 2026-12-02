@@ -8,7 +8,7 @@ import edu.fiuba.algo3.vistas.VistaTablero;
 
 public class SinSeleccion implements EstadoSeleccion {
 
-    private final ControladorPartida controlador;
+    private ControladorPartida controlador;
 
     public SinSeleccion(ControladorPartida controlador) {
         this.controlador = controlador;
