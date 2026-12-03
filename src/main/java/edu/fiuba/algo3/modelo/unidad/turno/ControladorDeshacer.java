@@ -3,7 +3,7 @@ package edu.fiuba.algo3.modelo.unidad.turno;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaException;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidad.Mech;
-import edu.fiuba.algo3.vistas.PanelAcciones;
+import edu.fiuba.algo3.vistas.paneles.PanelAcciones;
 
 import java.util.Stack;
 

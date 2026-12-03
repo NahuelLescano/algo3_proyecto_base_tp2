@@ -1,5 +1,9 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.vistas.paneles.PanelAcciones;
+import edu.fiuba.algo3.vistas.paneles.PanelGlosario;
+import edu.fiuba.algo3.vistas.paneles.PanelInfo;
+import edu.fiuba.algo3.vistas.paneles.PanelRedElectrica;
 import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;

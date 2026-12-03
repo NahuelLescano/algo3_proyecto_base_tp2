@@ -3,7 +3,7 @@ package edu.fiuba.algo3.vistas.estado;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.unidad.Mech;
 import edu.fiuba.algo3.modelo.unidad.Vek;
-import edu.fiuba.algo3.vistas.PanelAcciones;
+import edu.fiuba.algo3.vistas.paneles.PanelAcciones;
 import edu.fiuba.algo3.vistas.VistaTablero;
 
 public class SinSeleccion implements EstadoSeleccion {

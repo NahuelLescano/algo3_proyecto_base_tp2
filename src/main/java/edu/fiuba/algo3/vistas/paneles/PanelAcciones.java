@@ -1,5 +1,7 @@
-package edu.fiuba.algo3.vistas;
+package edu.fiuba.algo3.vistas.paneles;
 
+import edu.fiuba.algo3.vistas.BotonMusica;
+import edu.fiuba.algo3.vistas.GestorMusica;
 import edu.fiuba.algo3.vistas.estado.ControladorPartida;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
