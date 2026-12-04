@@ -1,0 +1,189 @@
+package edu.fiuba.algo3.entrega_3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.tablero.ParserTablero;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
+
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+
+import edu.fiuba.algo3.modelo.estructura.RedElectrica;
+
+import edu.fiuba.algo3.modelo.unidad.Mech;
+import edu.fiuba.algo3.modelo.unidad.MechFactory;
+import edu.fiuba.algo3.modelo.unidad.Vek;
+import edu.fiuba.algo3.modelo.unidad.VekFactory;
+
+import edu.fiuba.algo3.modelo.unidad.ia.ReglaDeComportamiento;
+import edu.fiuba.algo3.modelo.unidad.ia.ReglaAtacar;
+import edu.fiuba.algo3.modelo.unidad.ia.ReglaAcercarse;
+import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoEdificio;
+import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoMech;
+
+import edu.fiuba.algo3.modelo.partida.Juego;
+import edu.fiuba.algo3.modelo.partida.ContadorDeTurnos;
+
+public class SecuenciaCombateTest {
+
+    @Test
+    public void mechPuedeMoverseAtacarYEmpujarAVek() {
+
+        // 1. Creamos un tablero controlado.
+        String[] mapa = {
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------",
+            "--------"
+        };
+
+        Tablero tablero = new Tablero(mapa, new ParserTablero());
+
+        // 2. Creamos un Mech de Combate.
+        MechFactory fabricaMechs = new MechFactory();
+
+        Mech mech = fabricaMechs.crearMechDeCombate();
+
+        List<Mech> mechs = new ArrayList<>();
+        mechs.add(mech);
+
+        // 3. Creamos la IA y el contador.
+        ReglaDeComportamiento ia = new ReglaAtacar(
+            new ObjetivoEdificio(),
+            new ReglaAtacar(
+                new ObjetivoMech(),
+                new ReglaAcercarse()
+            )
+        );
+
+        ContadorDeTurnos turnos = new ContadorDeTurnos(5);
+
+        // 4. Construimos el Juego real.
+        Juego juego = new Juego(
+            tablero,
+            new RedElectrica(),
+            mechs,
+            new ArrayList<>(),
+            turnos,
+            ia,
+            new Random(42)
+        );
+
+        // 5. Ejecutamos la fase Vek.
+        juego.ejecutarFaseActual();
+
+        // 6. Creamos la Luciérnaga.
+        VekFactory fabricaVeks = new VekFactory();
+        Vek vek = fabricaVeks.crearLuciernaga();
+
+        // 7. Comenzamos la fase del jugador.
+        juego.ejecutarFaseActual();
+
+        // 8. Buscamos un movimiento que permita atacar al Vek
+        // y que también deje libre la casilla hacia donde será empujado.
+
+        List<Casilla> alcanzables =
+            juego.obtenerCasillasAlcanzables(mech);
+
+        Posicion destino = null;
+        Posicion posicionVek = null;
+        Posicion posicionEmpuje = null;
+
+        for (Casilla casilla : alcanzables) {
+
+            Posicion posibleDestino = casilla.getPosicion();
+
+            if (posibleDestino.equals(mech.posicion())) {
+                continue;
+            }
+
+            for (Direccion direccion : Direccion.values()) {
+
+                Posicion posibleVek =
+                    posibleDestino.desplazar(direccion);
+
+                Posicion posibleEmpuje =
+                    posibleVek.desplazar(direccion);
+
+                if (esSueloLibre(tablero, posibleVek)
+                        && esSueloLibre(tablero, posibleEmpuje)) {
+
+                    destino = posibleDestino;
+                    posicionVek = posibleVek;
+                    posicionEmpuje = posibleEmpuje;
+
+                    break;
+                }
+            }
+
+            if (destino != null) {
+                break;
+            }
+        }
+
+        assertNotNull(destino,
+                "Debería existir un movimiento que permita atacar.");
+
+        // 9. Colocamos la Luciérnaga en la posición elegida.
+        tablero.colocarUnidad(vek, posicionVek);
+        juego.agregarVek(vek);
+
+        int vidaInicial = vek.getVidaActual();
+        Posicion posicionInicialMech = mech.posicion();
+
+        // 10. Movemos el Mech.
+        juego.moverMech(mech, destino);
+
+        assertNotEquals(posicionInicialMech, mech.posicion());
+        assertEquals(destino, mech.posicion());
+
+        // 11. Comprobamos que la Luciérnaga sea un objetivo válido.
+        List<Casilla> objetivos =
+            juego.obtenerObjetivosValidos(mech);
+
+        assertTrue(
+            objetivos.stream().anyMatch(
+                objetivo -> objetivo.getPosicion().equals(posicionVek)
+            )
+        );
+
+        // 12. Ordenamos el ataque.
+        juego.atacarConMech(mech, posicionVek);
+
+        // El ataque debe estar anunciado, pero todavía no resuelto.
+        assertFalse(juego.getAtaquesAnunciados().isEmpty());
+        assertEquals(vidaInicial, vek.getVidaActual());
+
+        // 13. Finalizamos la fase del jugador.
+        // Esto ejecuta la FaseResolucion.
+        juego.finalizarFaseJugador();
+
+        // 14. Comprobamos el resultado del ataque.
+        assertEquals(1, vek.getVidaActual());
+        assertEquals(posicionEmpuje, vek.posicion());
+
+        // Los ataques anunciados ya fueron resueltos.
+        assertTrue(juego.getAtaquesAnunciados().isEmpty());
+    }
+
+    private boolean esSueloLibre(Tablero tablero, Posicion posicion) {
+
+        List<Casilla> casillasLibres = new ArrayList<>();
+
+        tablero.buscarCasilla(posicion)
+                .agregarSiEsSueloLibreA(casillasLibres);
+
+        return !casillasLibres.isEmpty();
+    }
+}
