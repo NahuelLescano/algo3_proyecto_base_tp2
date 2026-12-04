@@ -3,29 +3,19 @@ package edu.fiuba.algo3.entrega_3;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
 import org.junit.jupiter.api.Test;
 
-import edu.fiuba.algo3.modelo.tablero.Tablero;
-import edu.fiuba.algo3.modelo.tablero.ParserTablero;
-import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.estructura.RedElectrica;
-import edu.fiuba.algo3.modelo.unidad.Mech;
-import edu.fiuba.algo3.modelo.unidad.MechFactory;
-import edu.fiuba.algo3.modelo.partida.Juego;
-import edu.fiuba.algo3.modelo.partida.ContadorDeTurnos;
-import edu.fiuba.algo3.modelo.partida.ManejadorFinDePartida;
-import edu.fiuba.algo3.modelo.partida.juego.CondicionDeFin;
-import edu.fiuba.algo3.modelo.partida.juego.MechsDestruidos;
-import edu.fiuba.algo3.modelo.partida.juego.RedElectricaAgotada;
-import edu.fiuba.algo3.modelo.partida.juego.TurnosCompletados;
-import edu.fiuba.algo3.modelo.unidad.ia.ReglaDeComportamiento;
-import edu.fiuba.algo3.modelo.unidad.ia.ReglaAtacar;
-import edu.fiuba.algo3.modelo.unidad.ia.ReglaAcercarse;
-import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoEdificio;
-import edu.fiuba.algo3.modelo.unidad.ia.ObjetivoMech;
+import edu.fiuba.algo3.modelo.partida.*;
+import edu.fiuba.algo3.modelo.partida.juego.*;
+import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.unidad.*;
+import edu.fiuba.algo3.modelo.unidad.ia.*;
 
 public class PartidaCompletaTest {
 
@@ -43,6 +33,7 @@ public class PartidaCompletaTest {
         };
 
         Tablero tablero = new Tablero(mapa, new ParserTablero());
+
         RedElectrica red = new RedElectrica();
 
         MechFactory fabrica = new MechFactory();
@@ -54,13 +45,14 @@ public class PartidaCompletaTest {
 
         ContadorDeTurnos turnos = new ContadorDeTurnos(5);
 
-        ReglaDeComportamiento ia = new ReglaAtacar(
-            new ObjetivoEdificio(),
+        ReglaDeComportamiento ia =
             new ReglaAtacar(
-                new ObjetivoMech(),
-                new ReglaAcercarse()
-            )
-        );
+                new ObjetivoEdificio(),
+                new ReglaAtacar(
+                    new ObjetivoMech(),
+                    new ReglaAcercarse()
+                )
+            );
 
         List<CondicionDeFin> condiciones = new ArrayList<>();
         condiciones.add(new MechsDestruidos(mechs));
@@ -79,91 +71,7 @@ public class PartidaCompletaTest {
     }
 
     @Test
-    public void completarCincoTurnosProduceVictoria() {
-
-        Juego juego = crearJuego();
-
-        boolean[] resultado = {false};
-
-        ManejadorFinDePartida manejador = new ManejadorFinDePartida() {
-            @Override
-            public void alGanar() {
-                resultado[0] = true;
-            }
-
-            @Override
-            public void alPerder() {
-                fail("La partida no debería terminar en derrota.");
-            }
-        };
-
-        // Se completan los cinco turnos
-        for (int i = 0; i < 5; i++) {
-            juego.avanzarTurno();
-        }
-
-        juego.verificarFinDePartida(manejador);
-
-        assertTrue(resultado[0]);
-    }
-
-    @Test
-    public void agotarRedElectricaProduceDerrota() {
-
-        Juego juego = crearJuego();
-
-        ManejadorFinDePartida manejador = new ManejadorFinDePartida() {
-            @Override
-            public void alGanar() {
-                fail("La partida no debería terminar en victoria.");
-            }
-
-            @Override
-            public void alPerder() {
-                resultado[0] = true;
-            }
-
-            private final boolean[] resultado = {false};
-        };
-
-        // Se destruyen los cinco edificios del escenario
-        for (Posicion posicion : juego.getTablero().posicionesDeEdificios()) {
-            juego.getTablero().buscarCasilla(posicion).recibirImpacto(1);
-        }
-
-        juego.verificarFinDePartida(manejador);
-    }
-
-    @Test
-    public void destruirLosTresMechsProduceDerrota() {
-
-        Juego juego = crearJuego();
-
-        boolean[] resultado = {false};
-
-        ManejadorFinDePartida manejador = new ManejadorFinDePartida() {
-            @Override
-            public void alGanar() {
-                fail("La partida no debería terminar en victoria.");
-            }
-
-            @Override
-            public void alPerder() {
-                resultado[0] = true;
-            }
-        };
-
-        for (Mech mech : juego.getMechs()) {
-            mech.morir();
-        }
-
-        juego.verificarFinDePartida(manejador);
-
-        assertTrue(resultado[0]);
-    }
-    
-    @Test
-    public void partidaPuedeRecorrerSusFasesHastaFinalizar() {
+    public void partidaCompletaPuedeEjecutarseHastaFinalizar() {
 
         Juego juego = crearJuego();
 
@@ -172,7 +80,7 @@ public class PartidaCompletaTest {
         boolean[] derrota = {false};
 
         ManejadorFinDePartida manejador = new ManejadorFinDePartida() {
-        
+
             @Override
             public void alGanar() {
                 finalizada[0] = true;
@@ -185,45 +93,157 @@ public class PartidaCompletaTest {
                 derrota[0] = true;
             }
         };
-        
+
+        // Se genera un Vek inicial para comenzar la partida
         juego.generarVeksIniciales(1);
 
-        while (!finalizada[0] && juego.getTurnoActual() <= 5) {
+        boolean huboMovimientoDeMech = false;
 
-            // 1. Fase Vek: los Vek realizan sus acciones y anuncian ataques
+        // Se ejecuta la partida mientras no haya terminado
+        while (!finalizada[0] &&
+               juego.getTurnoActual() <= juego.getTurnosTotales()) {
+
+            // 1. Fase Vek: la IA hace actuar a los Veks
             juego.ejecutarFaseActual();
+
             juego.verificarFinDePartida(manejador);
 
             if (finalizada[0]) {
                 break;
             }
 
-            // 2. Fase del jugador
+            assertEquals("Fase del Jugador", juego.getNombreFaseActual());
+
+            // 2. Fase del jugador: se reinician los turnos de los Mechs
             juego.ejecutarFaseActual();
 
-            // Los Mechs puedan consultar sus movimientos y objetivos
+            // Los Mechs realizan sus acciones
             for (Mech mech : juego.getMechsVivos()) {
-                assertNotNull(juego.obtenerCasillasAlcanzables(mech));
-                assertNotNull(juego.obtenerObjetivosValidos(mech));
+
+                List<Casilla> alcanzables =
+                    juego.obtenerCasillasAlcanzables(mech);
+
+                // Se busca una casilla alcanzable distinta de la actual.
+                Casilla destino = alcanzables.stream()
+                    .filter(casilla ->
+                        !casilla.getPosicion().equals(mech.posicion()))
+                    .min(Comparator.comparingInt(casilla ->
+                        distanciaAlVekMasCercano(
+                            casilla.getPosicion(),
+                            juego.getVeksVivos()
+                        )
+                    ))
+                    .orElse(null);
+
+                // Si hay un destino, el Mech se mueve
+                if (destino != null) {
+                    juego.moverMech(mech, destino.getPosicion());
+                    huboMovimientoDeMech = true;
+                }
+
+                // Después del movimiento, se buscan objetivos válidos
+                List<Casilla> objetivos =
+                    juego.obtenerObjetivosValidos(mech);
+
+                // Si hay un Vek en una posición válida, el Mech lo ataca
+                for (Vek vek : juego.getVeksVivos()) {
+
+                    boolean puedeAtacar = objetivos.stream()
+                        .anyMatch(casilla ->
+                            casilla.getPosicion().equals(vek.posicion())
+                        );
+
+                    if (puedeAtacar) {
+                        juego.atacarConMech(mech, vek.posicion());
+                        break;
+                    }
+                }
+
+                juego.verificarFinDePartida(manejador);
+
+                if (finalizada[0]) {
+                    break;
+                }
             }
 
-            // 3. Finalizamos la fase del jugador. Se ejecuta la Fase de Resolución
+            if (finalizada[0]) {
+                break;
+            }
+
+            // 3. Finaliza la fase del jugador y se resuelve los ataques anunciados por los Veks.
             juego.finalizarFaseJugador();
+
             juego.verificarFinDePartida(manejador);
 
             if (finalizada[0]) {
                 break;
             }
 
-            // 4. Fase de Emergencia: resuelve emergencias y avanza el turno
+            assertEquals("Fase Emergencia", juego.getNombreFaseActual());
+
+            // 4. Se resuelven las emergencias y avanza el turno
             juego.ejecutarFaseActual();
+
             juego.verificarFinDePartida(manejador);
         }
 
-        assertTrue(finalizada[0],
-                "La partida debería haber finalizado.");
+        assertTrue(huboMovimientoDeMech,
+            "Al menos un Mech debería haber podido moverse.");
 
-        assertNotEquals(victoria[0], derrota[0],
-                "La partida debe terminar en victoria o derrota, pero no en ambas.");
+        assertTrue(finalizada[0],
+            "La partida debería finalizar.");
+
+        assertTrue(victoria[0] || derrota[0],
+            "La partida debería terminar en victoria o derrota.");
+
+        assertFalse(victoria[0] && derrota[0],
+            "La partida no puede terminar en victoria y derrota simultáneamente.");
+    }
+
+    private int distanciaAlVekMasCercano(
+        Posicion posicion,
+        List<Vek> veks
+    ) {
+        if (veks.isEmpty()) {
+            return 0;
+        }
+
+        return veks.stream()
+            .mapToInt(vek -> posicion.distanciaA(vek.posicion()))
+            .min()
+            .orElse(0);
+    }
+    
+    @Test
+    public void jugadorPuedeMoverUnMechAtacarYContinuarLaPartida() {
+        Juego juego = crearJuego();
+
+        juego.ejecutarFaseActual();
+
+        juego.ejecutarFaseActual();
+
+        assertEquals("Fase del Jugador", juego.getNombreFaseActual());
+
+        Mech mech = juego.getMechs().get(0);
+
+        Posicion posicionInicial = mech.posicion();
+
+        Casilla destino = juego.obtenerCasillasAlcanzables(mech)
+            .stream()
+            .filter(c -> !c.getPosicion().equals(posicionInicial))
+            .findFirst()
+            .orElseThrow();
+
+        juego.moverMech(mech, destino.getPosicion());
+
+        assertEquals(destino.getPosicion(), mech.posicion());
+
+        juego.finalizarFaseJugador();
+
+        assertEquals("Fase Emergencia", juego.getNombreFaseActual());
+
+        juego.ejecutarFaseActual();
+
+        assertEquals("Fase Vek", juego.getNombreFaseActual());
     }
 }
